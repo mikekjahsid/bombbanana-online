@@ -1,0 +1,43 @@
+{
+  "updated": "2026-08-16",
+  "lightColours": [
+    "red",
+    "yellow",
+    "blue",
+    "green",
+    "other"
+  ],
+  "ruleGroups": [
+    {
+      "id": "unknown",
+      "label": "I have not found the group yet",
+      "status": "exact-table-pending"
+    },
+    {
+      "id": "gt5",
+      "label": "Greater than 5",
+      "status": "community-multi-source"
+    },
+    {
+      "id": "redCompare",
+      "label": "Compare with the red-light number",
+      "status": "community-multi-source"
+    },
+    {
+      "id": "set1269",
+      "label": "In the set {1,2,6,9}",
+      "status": "community-single-source"
+    },
+    {
+      "id": "parity",
+      "label": "Odd or even",
+      "status": "community-multi-source"
+    }
+  ],
+  "status": {
+    "mechanism": "community-multi-source",
+    "colourToGroupMapping": "exact-table-pending",
+    "yellowRedRule": "community-single-source"
+  },
+  "calloutTemplate": "Switches, {position}. Light order: {lights}. Digit string: {digits}. Waiting for switch states before Enter."
+}

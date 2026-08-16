@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BOMBANANA Verification & Source Log</title>
+    <meta name="description" content="BOMBANANA verification log: official and community source status for every claim, plus tracked conflicts on Blind's voice permissions, external voice, and pending tables.">
+    <link rel="canonical" href="https://bombbanana.online/verification.html">
+    <meta name="theme-color" content="#121212">
+    
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: { extend: { colors: { banana: "#FFD400", charcoal: "#1A1A1A", night: "#121212", ember: "#FF5A3C" } } }
+      };
+    </script>
+    <style>
+      :root { --banana: #FFD400; --charcoal: #1A1A1A; --night: #121212; --ember: #FF5A3C; }
+      body { background: #0B0B0B; color: #F7F5EE; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+      .card-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+      .card-hover:hover { transform: translateY(-6px); box-shadow: 0 18px 42px -18px rgba(255,90,60,.5); border-color: rgba(255,212,0,.55); }
+      .btn-gradient { background-image: linear-gradient(135deg,#FFD400,#FFB300); color:#1A1A1A; transition: filter .2s ease, transform .2s ease; }
+      .btn-gradient:hover { filter: brightness(1.06) saturate(1.05); transform: translateY(-2px); }
+      .btn-secondary { transition: transform .2s ease, border-color .2s ease, color .2s ease; }
+      .btn-secondary:hover { transform: translateY(-2px); border-color: rgba(255,212,0,.6); color:#FFD400; }
+      .touch-target { min-height: 44px; min-width: 44px; }
+      .skip-link:focus { left: 16px; top: 16px; }
+      .badge { display:inline-flex; align-items:center; border-radius:9999px; padding:.25rem .75rem; font-size:.75rem; font-weight:900; letter-spacing:.05em; text-transform:uppercase; }
+      .badge-green { background:rgba(34,197,94,.15); color:#4ade80; }
+      .badge-yellow { background:rgba(255,212,0,.12); color:#FFD400; }
+      .badge-red { background:rgba(255,90,60,.15); color:#FF5A3C; }
+      .badge-blue { background:rgba(96,165,250,.15); color:#93c5fd; }
+    </style>
+        <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What are the verification status levels?", "acceptedAnswer": { "@type": "Answer", "text": "Official-confirmed comes from the Steam store page or developer announcement. Community-multi-source needs two or more independent sources. Community-single-source is one source only. Exact-table-pending means the mechanism is known but the table is not public." } },
+        { "@type": "Question", "name": "Will the rules be re-tested after launch?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. After the 2 Sep 2026 launch, all community rules are re-tested within 48 hours and this page is updated." } }
+      ]
+    }
+    </script>
+</head>
+  <body class="min-h-screen antialiased">
+    <a href="#main" class="skip-link fixed left-[-999px] z-[100] rounded-xl bg-[#FFD400] px-4 py-2 font-bold text-[#1A1A1A]">Skip to main content</a>
+
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-[#121212]/95 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+        <a href="index.html" class="flex min-h-11 items-center gap-2 rounded-xl text-white" aria-label="BOMBANANA! Guides &amp; Tools home">
+          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFD400] text-2xl shadow-lg shadow-[#FFD400]/20" aria-hidden="true">🍌</span>
+          <span class="text-lg font-black tracking-tight">BOMBANANA<span class="text-[#FFD400]">!</span></span>
+        </a>
+        <nav aria-label="Main navigation" class="hidden items-center gap-1 md:flex">
+          <a href="index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Home</a>
+          <a href="tools/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Tools</a>
+          <a href="guides/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Guides</a>
+          <a href="guides/roles.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Roles</a>
+          <a href="verification.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white">Verification</a>
+          <a href="release.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Release</a>
+          <a href="about/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">About</a>
+          <a href="contact/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Contact</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <details class="relative md:hidden">
+            <summary class="touch-target flex cursor-pointer list-none items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white marker:content-none" aria-label="Open menu">
+              <span aria-hidden="true">☰</span>
+            </summary>
+            <div class="absolute right-0 top-12 w-56 rounded-2xl border border-white/10 bg-[#121212] p-2 shadow-2xl">
+              <a href="index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Home</a>
+              <a href="tools/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Tools</a>
+              <a href="guides/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Guides</a>
+              <a href="guides/roles.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Roles</a>
+              <a href="verification.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white">Verification</a>
+              <a href="release.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Release</a>
+              <a href="about/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">About</a>
+              <a href="contact/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Contact</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="mx-auto max-w-7xl px-4 pt-6">
+        <nav aria-label="Breadcrumb" class="text-sm text-white/60">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a href="index.html" class="touch-target inline-flex items-center rounded-lg hover:text-[#FFD400]">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="font-semibold text-white/90">Verification</li>
+          </ol>
+        </nav>
+      </div>
+
+      <section class="mx-auto max-w-7xl px-4 py-10">
+        <p class="text-sm font-bold uppercase tracking-wider text-[#FF5A3C]">Updated 2026-08-16</p>
+        <h1 class="mt-2 text-4xl font-black tracking-tight text-white md:text-5xl">Verification &amp; Source Log</h1>
+        <p class="mt-4 max-w-3xl text-base leading-7 text-white/70 md:text-lg">Every rule on this site is logged here with a status and its sources. Conflicts are tracked openly instead of being hidden.</p>
+        <div class="mt-6 rounded-3xl border border-[#FFD400]/35 bg-[#FFD400]/10 p-6">
+          <p class="text-base leading-7 text-white/80">After the 2 Sep 2026 launch, all community rules are re-tested within 48 hours and this page is updated.</p>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 pb-14" aria-labelledby="legend-title">
+        <h2 id="legend-title" class="text-2xl font-black text-white md:text-3xl">Status levels</h2>
+        <div id="status-legend" class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <span class="badge badge-green">official-confirmed</span>
+            <p class="mt-3 text-base leading-7 text-white/75">Official: Steam store page or developer announcement</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <span class="badge badge-blue">community-multi-source</span>
+            <p class="mt-3 text-base leading-7 text-white/75">Community: two or more independent sources agree</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <span class="badge badge-yellow">community-single-source</span>
+            <p class="mt-3 text-base leading-7 text-white/75">Community: one source only</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <span class="badge badge-red">exact-table-pending</span>
+            <p class="mt-3 text-base leading-7 text-white/75">Mechanism known, exact table not public</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 pb-14" aria-labelledby="claims-title">
+        <h2 id="claims-title" class="text-2xl font-black text-white md:text-3xl">Claims</h2>
+        <div class="mt-5 overflow-x-auto rounded-2xl border border-white/10">
+          <table class="min-w-full border-collapse text-start text-base">
+            <caption class="sr-only">BOMBANANA verification claims</caption>
+            <thead class="bg-[#1A1A1A]">
+              <tr>
+                <th scope="col" class="min-w-[220px] px-4 py-3 font-black text-[#FFD400]">Claim</th>
+                <th scope="col" class="min-w-[180px] px-4 py-3 font-black text-[#FFD400]">Status</th>
+                <th scope="col" class="min-w-[200px] px-4 py-3 font-black text-[#FFD400]">Sources</th>
+                <th scope="col" class="min-w-[120px] px-4 py-3 font-black text-[#FFD400]">Last checked</th>
+                <th scope="col" class="min-w-[220px] px-4 py-3 font-black text-[#FFD400]">Notes</th>
+              </tr>
+            </thead>
+                        <tbody id="claims-tbody" class="divide-y divide-white/10 bg-[#0E0E0E]">
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">BOMBANANA! requires exactly 3 players.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-green">official-confirmed</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://store.steampowered.com/app/4747510/BOMBANANA_Demo/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">Steam Demo page</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">Fixed crew size shown on the official Demo page.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">The crew is Blind, Deaf, and Mute Monkey with different sensory limits.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-green">official-confirmed</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://store.steampowered.com/app/4747510/BOMBANANA_Demo/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">Steam Demo page</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">Official Demo copy names the three fixed roles.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Full game releases on 2 September 2026.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-green">official-confirmed</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://store.steampowered.com/app/4656000/BOMBANANA/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">Steam full-game page</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">Date shown on the official Steam full-game page.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Full game supports 15 languages.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-green">official-confirmed</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://store.steampowered.com/app/4656000/BOMBANANA/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">Steam full-game page</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Full game lists Steam Achievements and Family Sharing.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-green">official-confirmed</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://store.steampowered.com/app/4656000/BOMBANANA/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">Steam full-game page</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">The Demo has 7 difficulty tiers.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://www.whisperofthehouse.com/bombanana" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">whisperofthehouse</a>, <a href="https://game8.co/reviews/bombanana/bombanana-had-me-defusing-bombs-blind-deaf-and-im-having-a-blast" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">Game8 review</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Verified Demo set: Wires, D-pad, Numpad/Math, Switch Panel.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://bombanana.org/puzzle-modules/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">bombanana.org</a>, <a href="https://www.whisperofthehouse.com/bombanana" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">whisperofthehouse</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Braille is a value inside other modules, not a standalone module.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://bombanana.org/puzzle-modules/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">bombanana.org</a>, <a href="https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">allthings</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Wires: count → colours left to right → LED colour.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://www.whisperofthehouse.com/bombanana" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">whisperofthehouse</a>, <a href="https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">allthings</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Manual gives a target colour; Mute signs that colour&#x27;s position in the reported order.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-yellow">community-single-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://www.doyo.cn/article/548159" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">doyo</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">One source only; do not present as multi-source fact.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">3-wire and 4-wire panels can use different manual rows.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://www.whisperofthehouse.com/bombanana" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">whisperofthehouse</a>, <a href="https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">allthings</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Some panels may have empty slots.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-yellow">community-single-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://bombanana.wiki/guides/beginner/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">bombanana.wiki</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">D-pad: active LED colour → centre value → manual direction.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://www.whisperofthehouse.com/bombanana" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">whisperofthehouse</a>, <a href="https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">allthings</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Only Blind Monkey reads braille; other roles wait for the tactile report.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">allthings</a>, <a href="https://bombanana.wiki/guides/beginner/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">bombanana.wiki</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Directions use Blind Monkey&#x27;s left and right.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://www.whisperofthehouse.com/bombanana" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">whisperofthehouse</a>, <a href="https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">allthings</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">The raw equation result may be entered first, then a new LED appears.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://www.doyo.cn/article/548159" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">doyo</a>, <a href="https://www.whisperofthehouse.com/bombanana" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">whisperofthehouse</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Parity, LED colour, and greater/less or set conditions feed the manual lookup.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://www.whisperofthehouse.com/bombanana" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">whisperofthehouse</a>, <a href="https://www.harpersbazaar.com/tw/life/3c/g71912446/steam-bombanana/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">Harper&#x27;s Bazaar</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">The numpad is jumbled; press the digit wherever it appears, not the position.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://www.whisperofthehouse.com/bombanana" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">whisperofthehouse</a>, <a href="https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">allthings</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">A result can match several conditions; Mute decides from the manual, Blind reports only.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://www.whisperofthehouse.com/bombanana" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">whisperofthehouse</a>, <a href="https://www.harpersbazaar.com/tw/life/3c/g71912446/steam-bombanana/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">Harper&#x27;s Bazaar</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Switches: light-colour order → full digit string → each switch one by one.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://www.whisperofthehouse.com/bombanana" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">whisperofthehouse</a>, <a href="https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">allthings</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Enter locks every switch state at once; confirm all before pressing.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://www.whisperofthehouse.com/bombanana" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">whisperofthehouse</a>, <a href="https://bombanana.org/puzzle-modules/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">bombanana.org</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Yellow rule compares the yellow digit with the red digit.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-yellow">community-single-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://www.doyo.cn/article/548159" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">doyo</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">Single source only; highlighted wherever the yellow rule is shown.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Rule styles include &gt;5, compare with red number, set membership, odd/even.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://bombbanana.online/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">current site plan</a>, <a href="https://www.whisperofthehouse.com/bombanana" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">whisperofthehouse</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">Current site plan is internal and is not counted as independent corroboration.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">A wrong input can change LED, number, or stage; re-read the module.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://www.whisperofthehouse.com/bombanana" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">whisperofthehouse</a>, <a href="https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">allthings</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Free Mode can be used for single-module drills and role rotation.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://bombanana.wiki/guides/beginner/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">bombanana.wiki</a>, <a href="https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">allthings</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Level 1-7 escalation route: wires → multi-module → math → switches → stress test.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-yellow">community-single-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://www.whisperofthehouse.com/bombanana" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">whisperofthehouse</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">Single source only; presented as a training map, not a fixed answer key.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top leading-7 font-bold text-white">Early campaign levels are strict; later levels allow more mistakes.</td>
+                <td class="px-4 py-4 align-top"><span class="badge badge-blue">community-multi-source</span></td>
+                <td class="px-4 py-4 align-top leading-7"><a href="https://bombanana.wiki/guides/beginner/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">bombanana.wiki</a>, <a href="https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/" target="_blank" rel="noopener" class="font-bold text-[#FFD400] hover:text-[#FF5A3C]">allthings</a></td>
+                <td class="px-4 py-4 align-top text-white/75">2026-08-16</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 pb-14" aria-labelledby="conflicts-title">
+        <h2 id="conflicts-title" class="text-2xl font-black text-white md:text-3xl">Tracked conflicts</h2>
+        <div id="conflicts-list" class="mt-6 grid gap-5 md:grid-cols-2">
+          <article class="rounded-3xl border border-[#FF5A3C]/30 bg-gradient-to-br from-[#1A1A1A] to-[#3A120B] p-6">
+            <h3 class="text-xl font-black text-white">Can Blind Monkey hear or speak?</h3>
+            <p class="mt-3 text-base leading-7 text-white/75">What sources say: Official Demo text says Blind is &#x27;also deaf and mute&#x27;. Several community guides describe Blind repeating instructions aloud, which implies at least one of those limits works differently in play.</p>
+            <p class="mt-3 text-base leading-7 text-white/75"><span class="font-black text-[#4ade80]">Action:</span> Do not assert either way. Point readers to the in-game voice permissions and keep both readings logged here.</p>
+          </article>
+          <article class="rounded-3xl border border-[#FF5A3C]/30 bg-gradient-to-br from-[#1A1A1A] to-[#3A120B] p-6">
+            <h3 class="text-xl font-black text-white">Can the crew use external voice chat?</h3>
+            <p class="mt-3 text-base leading-7 text-white/75">What sources say: One guide says the tutorial tells players not to use external voice chat; another says some groups use external voice while repeating lines.</p>
+            <p class="mt-3 text-base leading-7 text-white/75"><span class="font-black text-[#4ade80]">Action:</span> The site does not give a cheating method. Keep the FAQ neutral and describe only the intended role channels.</p>
+          </article>
+          <article class="rounded-3xl border border-[#FF5A3C]/30 bg-gradient-to-br from-[#1A1A1A] to-[#3A120B] p-6">
+            <h3 class="text-xl font-black text-white">Is {1,2,6,9} a real Numpad / Math condition set?</h3>
+            <p class="mt-3 text-base leading-7 text-white/75">What sources say: {1,2,6,9} appears in the site plan but has limited public corroboration so far.</p>
+            <p class="mt-3 text-base leading-7 text-white/75"><span class="font-black text-[#4ade80]">Action:</span> Mark it community-single-source and keep it off any automatic final-answer path.</p>
+          </article>
+          <article class="rounded-3xl border border-[#FF5A3C]/30 bg-gradient-to-br from-[#1A1A1A] to-[#3A120B] p-6">
+            <h3 class="text-xl font-black text-white">Will the Demo stay available until launch?</h3>
+            <p class="mt-3 text-base leading-7 text-white/75">What sources say: The Demo was kept live past June 22, but availability may change before launch.</p>
+            <p class="mt-3 text-base leading-7 text-white/75"><span class="font-black text-[#4ade80]">Action:</span> Re-check before publishing the release page and update this log if the Demo closes.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 pb-14" aria-labelledby="related-title">
+        <h2 id="related-title" class="text-2xl font-black text-white">Related links</h2>
+        <div class="mt-5 grid gap-4 md:grid-cols-3">
+          <a href="release.html" class="card-hover rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">📅</span><span class="mt-2 block font-black text-white">Release Date</span></a>
+          <a href="guides/demo-levels.html" class="card-hover rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">🪜</span><span class="mt-2 block font-black text-white">Demo Levels</span></a>
+          <a href="guides/module-callouts.html" class="card-hover rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">📡</span><span class="mt-2 block font-black text-white">Module Callouts</span></a>
+        </div>
+      </section>
+
+    <script>
+      (function () {
+        "use strict";
+        var legendBox = document.getElementById("status-legend");
+        var tbody = document.getElementById("claims-tbody");
+        var conflictsBox = document.getElementById("conflicts-list");
+
+        var badgeClass = {
+          "official-confirmed": "badge badge-green",
+          "community-multi-source": "badge badge-blue",
+          "community-single-source": "badge badge-yellow",
+          "exact-table-pending": "badge badge-red"
+        };
+
+        function renderLegend(data) {
+          legendBox.textContent = "";
+          Object.keys(data.statusLevels || {}).forEach(function (key) {
+            var card = document.createElement("div");
+            card.className = "rounded-2xl border border-white/10 bg-white/5 p-5";
+            var badge = document.createElement("span");
+            badge.className = badgeClass[key] || "badge badge-yellow";
+            badge.textContent = key;
+            var p = document.createElement("p");
+            p.className = "mt-3 text-base leading-7 text-white/75";
+            p.textContent = data.statusLevels[key];
+            card.appendChild(badge);
+            card.appendChild(p);
+            legendBox.appendChild(card);
+          });
+        }
+
+        function renderClaims(data) {
+          tbody.textContent = "";
+          (data.claims || []).forEach(function (claim) {
+            var tr = document.createElement("tr");
+            tr.appendChild(cell(claim.claim, "font-bold text-white"));
+            var status = document.createElement("td");
+            status.className = "px-4 py-4 align-top";
+            var badge = document.createElement("span");
+            badge.className = badgeClass[claim.status] || "badge badge-yellow";
+            badge.textContent = claim.status;
+            status.appendChild(badge);
+            tr.appendChild(status);
+            var sources = document.createElement("td");
+            sources.className = "px-4 py-4 align-top leading-7";
+            (claim.sources || []).forEach(function (source, i) {
+              if (i > 0) { sources.appendChild(document.createTextNode(", ")); }
+              if (source.url) {
+                var a = document.createElement("a");
+                a.href = source.url;
+                a.target = "_blank";
+                a.rel = "noopener";
+                a.className = "font-bold text-[#FFD400] hover:text-[#FF5A3C]";
+                a.textContent = source.label;
+                sources.appendChild(a);
+              } else {
+                sources.appendChild(document.createTextNode(source.label));
+              }
+            });
+            tr.appendChild(sources);
+            var checked = document.createElement("td");
+            checked.className = "px-4 py-4 align-top text-white/75";
+            var first = (claim.sources || [])[0];
+            checked.textContent = first && first.checked ? first.checked : "2026-08-16";
+            tr.appendChild(checked);
+            tr.appendChild(cell(claim.notes || "—"));
+            tbody.appendChild(tr);
+          });
+        }
+
+        function renderConflicts(data) {
+          conflictsBox.textContent = "";
+          (data.conflicts || []).forEach(function (conflict) {
+            var card = document.createElement("article");
+            card.className = "rounded-3xl border border-[#FF5A3C]/30 bg-gradient-to-br from-[#1A1A1A] to-[#3A120B] p-6";
+            var h = document.createElement("h3");
+            h.className = "text-xl font-black text-white";
+            h.textContent = conflict.question;
+            card.appendChild(h);
+            var what = document.createElement("p");
+            what.className = "mt-3 text-base leading-7 text-white/75";
+            what.textContent = "What sources say: " + conflict.whatSourcesSay;
+            card.appendChild(what);
+            var action = document.createElement("p");
+            action.className = "mt-3 text-base leading-7 text-white/75";
+            action.innerHTML = "<span class='font-black text-[#4ade80]'>Action:</span> " + escapeHtml(conflict.action);
+            card.appendChild(action);
+            conflictsBox.appendChild(card);
+          });
+        }
+
+        function escapeHtml(value) {
+          var div = document.createElement("div");
+          div.textContent = value;
+          return div.innerHTML;
+        }
+
+        function cell(text, extraClass) {
+          var td = document.createElement("td");
+          td.className = "px-4 py-4 align-top leading-7 text-white/75" + (extraClass ? " " + extraClass : "");
+          td.textContent = text;
+          return td;
+        }
+
+        function renderAll(data) {
+          renderLegend(data);
+          renderClaims(data);
+          renderConflicts(data);
+        }
+
+        fetch("data/verification.json", { cache: "no-store" })
+          .then(function (response) {
+            if (!response.ok) { throw new Error("verification fetch failed"); }
+            return response.json();
+          })
+          .then(function (data) {
+            if (!data || !Array.isArray(data.claims)) { throw new Error("verification payload empty"); }
+            renderAll(data);
+          })
+          .catch(function () { });
+      })();
+    </script>
+    </main>
+
+    <footer class="border-t border-white/10 bg-[#121212]">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-4">
+        <div>
+          <p class="flex items-center gap-2 text-lg font-black text-white">
+            <span aria-hidden="true">🍌</span> BOMBANANA<span class="text-[#FFD400]">!</span>
+          </p>
+          <p class="mt-3 text-sm font-bold uppercase tracking-wider text-[#FFD400]">Independent fan site</p>
+          <p class="mt-3 text-sm leading-6 text-white/60">BOMBANANA! is an independent fan project. It is not affiliated with, endorsed by, or connected to the developer or publisher of the game.</p>
+          <p class="mt-4 text-sm leading-6 text-white/50"><a href="privacy-policy/index.html" class="hover:text-[#FFD400]">Privacy Policy</a></p>
+        </div>
+        <nav aria-label="Footer pages">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white/80">Pages</h2>
+          <ul class="mt-3 space-y-2">
+            <li><a href="index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Home</a></li>
+            <li><a href="tools/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Tools</a></li>
+            <li><a href="guides/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Guides</a></li>
+            <li><a href="guides/roles.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Roles</a></li>
+            <li><a href="verification.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Verification</a></li>
+            <li><a href="release.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Release</a></li>
+            <li><a href="about/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">About</a></li>
+            <li><a href="contact/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Contact</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer tools">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white/80">Tools</h2>
+          <ul class="mt-3 space-y-2">
+            <li><a href="tools/wires.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Wire Callout Builder</a></li>
+            <li><a href="tools/numpad-math.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Math Module Helper</a></li>
+            <li><a href="tools/switch-panel.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Switch Panel Assistant</a></li>
+            <li><a href="tools/dpad.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">D-pad Reference</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer guides">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white/80">Guides</h2>
+          <ul class="mt-3 space-y-2">
+            <li><a href="guides/getting-started.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Getting Started</a></li>
+            <li><a href="guides/gestures.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Gestures</a></li>
+            <li><a href="guides/checklist.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Checklist</a></li>
+            <li><a href="guides/common-mistakes.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Common Mistakes</a></li>
+            <li><a href="guides/roles.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Roles</a></li>
+            <li><a href="guides/demo-levels.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Demo Levels</a></li>
+            <li><a href="guides/free-mode-drills.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Free Mode Drills</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="border-t border-white/10 py-6">
+        <div class="mx-auto max-w-7xl px-4 text-center text-sm text-white/50">
+          <p>Content updated 2026-08-16</p>
+          <p class="mt-1">All game names, logos, and related marks belong to their respective owners.</p>
+        </div>
+      </div>
+    </footer>
+
+
+  </body>
+</html>

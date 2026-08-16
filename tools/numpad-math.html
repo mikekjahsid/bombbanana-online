@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BOMBANANA Math Module Helper — Numpad Branch Checker</title>
+    <meta name="description" content="BOMBANANA Math Module Helper: solve the expression, enter the raw result when required, read the new LED, classify parity and conditions, and enter the manual final digit on the jumbled pad.">
+    <link rel="canonical" href="https://bombbanana.online/tools/numpad-math.html">
+    <meta name="theme-color" content="#121212">
+    
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: { extend: { colors: { banana: "#FFD400", charcoal: "#1A1A1A", night: "#121212", ember: "#FF5A3C" } } }
+      };
+    </script>
+    <style>
+      :root { --banana: #FFD400; --charcoal: #1A1A1A; --night: #121212; --ember: #FF5A3C; }
+      body { background: #0B0B0B; color: #F7F5EE; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+      .card-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+      .card-hover:hover { transform: translateY(-6px); box-shadow: 0 18px 42px -18px rgba(255,90,60,.5); border-color: rgba(255,212,0,.55); }
+      .btn-gradient { background-image: linear-gradient(135deg,#FFD400,#FFB300); color:#1A1A1A; transition: filter .2s ease, transform .2s ease; }
+      .btn-gradient:hover { filter: brightness(1.06) saturate(1.05); transform: translateY(-2px); }
+      .btn-secondary { transition: transform .2s ease, border-color .2s ease, color .2s ease; }
+      .btn-secondary:hover { transform: translateY(-2px); border-color: rgba(255,212,0,.6); color:#FFD400; }
+      .touch-target { min-height: 44px; min-width: 44px; }
+      .skip-link:focus { left: 16px; top: 16px; }
+      .badge { display:inline-flex; align-items:center; border-radius:9999px; padding:.25rem .75rem; font-size:.75rem; font-weight:900; letter-spacing:.05em; text-transform:uppercase; }
+      .badge-green { background:rgba(34,197,94,.15); color:#4ade80; }
+      .badge-yellow { background:rgba(255,212,0,.12); color:#FFD400; }
+      .badge-red { background:rgba(255,90,60,.15); color:#FF5A3C; }
+      .badge-blue { background:rgba(96,165,250,.15); color:#93c5fd; }
+    </style>
+        <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Math Module Helper",
+      "url": "https://bombbanana.online/tools/numpad-math.html",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "A BOMBANANA Numpad / Math branch checker: solve the expression, enter the raw result when required, read the new LED, classify parity and conditions, and enter the manual final digit on the jumbled pad.",
+      "featureList": ["Optional expression recorder", "Equation result validation", "Automatic parity", "Automatic condition cards", "Conflict branch warning", "Manual final digit recorder"]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Why does the tool not compute the final digit?", "acceptedAnswer": { "@type": "Answer", "text": "The exact manual table is not public. The tool checks the branch facts and lets the manual holder enter the final digit." } },
+        { "@type": "Question", "name": "What does raw result entered mean?", "acceptedAnswer": { "@type": "Answer", "text": "Some runs type the equation result first, then a new LED appears for the second lookup." } },
+        { "@type": "Question", "name": "What happens when a result matches several conditions?", "acceptedAnswer": { "@type": "Answer", "text": "Mute decides using the manual and the LED colour. Blind reports only." } },
+        { "@type": "Question", "name": "Does the tool work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It uses an inline fallback identical to data/modules.json when the fetch fails under file://." } }
+      ]
+    }
+    </script>
+</head>
+  <body class="min-h-screen antialiased">
+    <a href="#main" class="skip-link fixed left-[-999px] z-[100] rounded-xl bg-[#FFD400] px-4 py-2 font-bold text-[#1A1A1A]">Skip to main content</a>
+
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-[#121212]/95 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+        <a href="../index.html" class="flex min-h-11 items-center gap-2 rounded-xl text-white" aria-label="BOMBANANA! Guides &amp; Tools home">
+          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFD400] text-2xl shadow-lg shadow-[#FFD400]/20" aria-hidden="true">🍌</span>
+          <span class="text-lg font-black tracking-tight">BOMBANANA<span class="text-[#FFD400]">!</span></span>
+        </a>
+        <nav aria-label="Main navigation" class="hidden items-center gap-1 md:flex">
+          <a href="../index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Home</a>
+          <a href="../tools/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white">Tools</a>
+          <a href="../guides/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Guides</a>
+          <a href="../guides/roles.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Roles</a>
+          <a href="../verification.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Verification</a>
+          <a href="../release.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Release</a>
+          <a href="../about/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">About</a>
+          <a href="../contact/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Contact</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <details class="relative md:hidden">
+            <summary class="touch-target flex cursor-pointer list-none items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white marker:content-none" aria-label="Open menu">
+              <span aria-hidden="true">☰</span>
+            </summary>
+            <div class="absolute right-0 top-12 w-56 rounded-2xl border border-white/10 bg-[#121212] p-2 shadow-2xl">
+              <a href="../index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Home</a>
+              <a href="../tools/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white">Tools</a>
+              <a href="../guides/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Guides</a>
+              <a href="../guides/roles.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Roles</a>
+              <a href="../verification.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Verification</a>
+              <a href="../release.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Release</a>
+              <a href="../about/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">About</a>
+              <a href="../contact/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Contact</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="mx-auto max-w-7xl px-4 pt-6">
+        <nav aria-label="Breadcrumb" class="text-sm text-white/60">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a href="../index.html" class="touch-target inline-flex items-center rounded-lg hover:text-[#FFD400]">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="index.html" class="touch-target inline-flex items-center rounded-lg hover:text-[#FFD400]">Tools</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="font-semibold text-white/90">Math Module Helper</li>
+          </ol>
+        </nav>
+      </div>
+
+      <section class="mx-auto max-w-7xl px-4 py-10">
+        <p class="text-sm font-bold uppercase tracking-wider text-[#FF5A3C]">Updated 2026-08-16</p>
+        <h1 class="mt-2 text-4xl font-black tracking-tight text-white md:text-5xl">Math Module Helper</h1>
+        <p class="mt-4 max-w-3xl text-base leading-7 text-white/70 md:text-lg">A two-stage branch checker for Numpad / Math: solve the expression, enter the raw result when required, read the new LED, classify the conditions, and let the manual holder enter the final digit.</p>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 pb-14" aria-labelledby="tool-title">
+        <div class="grid gap-6 lg:grid-cols-2">
+          <div class="rounded-3xl border border-white/10 bg-[#161616] p-6 shadow-xl">
+            <h2 id="tool-title" class="text-2xl font-black text-white">Branch inputs</h2>
+
+            <div class="mt-6">
+              <label for="expression-input" class="block text-base font-bold text-white">Expression (optional)</label>
+              <p class="mt-1 text-sm leading-6 text-white/55">Record the displayed equation so the crew can re-read it after any change.</p>
+              <input id="expression-input" type="text" autocomplete="off" placeholder="e.g. 52 - 25" class="mt-3 w-full rounded-2xl border border-white/15 bg-[#0B0B0B] px-4 py-3 text-lg font-black text-white outline-none focus:border-[#FFD400]">
+            </div>
+
+            <div class="mt-6">
+              <label for="result-input" class="block text-base font-bold text-white">Equation result</label>
+              <p id="result-help" class="mt-1 text-sm leading-6 text-white/55">Whole number from -9999 to 9999.</p>
+              <input id="result-input" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 67" class="mt-3 w-full rounded-2xl border border-white/15 bg-[#0B0B0B] px-4 py-3 text-lg font-black text-white outline-none focus:border-[#FFD400]" aria-describedby="result-help">
+              <p id="result-error" class="mt-2 hidden text-sm font-bold text-[#FF5A3C]">Enter a whole number between -9999 and 9999.</p>
+            </div>
+
+            <div class="mt-6">
+              <span id="quick-title" class="block text-base font-bold text-white">Quick digits</span>
+              <p class="mt-1 text-sm leading-6 text-white/55">Tap a digit to append it to the result.</p>
+              <div class="mt-3 grid grid-cols-5 gap-2" aria-label="Quick digits">
+                <button type="button" class="quick-digit touch-target rounded-xl border border-white/15 bg-white/5 text-lg font-black text-white hover:border-[#FFD400] hover:text-[#FFD400]" data-digit="1">1</button>
+                <button type="button" class="quick-digit touch-target rounded-xl border border-white/15 bg-white/5 text-lg font-black text-white hover:border-[#FFD400] hover:text-[#FFD400]" data-digit="2">2</button>
+                <button type="button" class="quick-digit touch-target rounded-xl border border-white/15 bg-white/5 text-lg font-black text-white hover:border-[#FFD400] hover:text-[#FFD400]" data-digit="3">3</button>
+                <button type="button" class="quick-digit touch-target rounded-xl border border-white/15 bg-white/5 text-lg font-black text-white hover:border-[#FFD400] hover:text-[#FFD400]" data-digit="4">4</button>
+                <button type="button" class="quick-digit touch-target rounded-xl border border-white/15 bg-white/5 text-lg font-black text-white hover:border-[#FFD400] hover:text-[#FFD400]" data-digit="5">5</button>
+                <button type="button" class="quick-digit touch-target rounded-xl border border-white/15 bg-white/5 text-lg font-black text-white hover:border-[#FFD400] hover:text-[#FFD400]" data-digit="6">6</button>
+                <button type="button" class="quick-digit touch-target rounded-xl border border-white/15 bg-white/5 text-lg font-black text-white hover:border-[#FFD400] hover:text-[#FFD400]" data-digit="7">7</button>
+                <button type="button" class="quick-digit touch-target rounded-xl border border-white/15 bg-white/5 text-lg font-black text-white hover:border-[#FFD400] hover:text-[#FFD400]" data-digit="8">8</button>
+                <button type="button" class="quick-digit touch-target rounded-xl border border-white/15 bg-white/5 text-lg font-black text-white hover:border-[#FFD400] hover:text-[#FFD400]" data-digit="9">9</button>
+                <button type="button" class="quick-digit touch-target rounded-xl border border-white/15 bg-white/5 text-lg font-black text-white hover:border-[#FFD400] hover:text-[#FFD400]" data-digit="0">0</button>
+              </div>
+            </div>
+
+            <fieldset class="mt-6">
+              <legend class="block text-base font-bold text-white">Raw result entered yet?</legend>
+              <div class="mt-3 flex flex-wrap gap-3">
+                <label class="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 font-bold text-white has-[:checked]:border-[#FFD400] has-[:checked]:text-[#FFD400]"><input type="radio" name="raw-entered" value="no" class="h-5 w-5 accent-[#FFD400]" checked> <span>No</span></label>
+                <label class="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 font-bold text-white has-[:checked]:border-[#FFD400] has-[:checked]:text-[#FFD400]"><input type="radio" name="raw-entered" value="yes" class="h-5 w-5 accent-[#FFD400]"> <span>Yes</span></label>
+              </div>
+            </fieldset>
+
+            <div class="mt-6">
+              <label for="light-select" class="block text-base font-bold text-white">Light colour</label>
+              <select id="light-select" class="mt-3 w-full rounded-2xl border border-white/15 bg-[#0B0B0B] px-4 py-3 text-base font-bold text-white outline-none focus:border-[#FFD400]">
+                <option value="yellow">Yellow</option>
+                <option value="red">Red</option>
+                <option value="blue">Blue</option>
+                <option value="green">Green</option>
+                <option value="other">Other / unknown</option>
+              </select>
+            </div>
+
+            <div class="mt-6">
+              <span class="block text-base font-bold text-white">Parity</span>
+              <p class="mt-1 text-sm leading-6 text-white/55">Calculated automatically from the result.</p>
+              <p id="parity-display" class="mt-3 rounded-2xl border border-white/15 bg-[#0B0B0B] px-4 py-3 text-lg font-black text-[#FFD400]">—</p>
+            </div>
+
+            <div class="mt-6">
+              <span class="block text-base font-bold text-white">Automatic condition cards</span>
+              <p class="mt-1 text-sm leading-6 text-white/55">Read-only. Updates from the result.</p>
+              <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4"><p class="text-sm font-bold text-white/70">Greater than 5</p><p id="cond-gt5" class="mt-1 text-xl font-black text-white/60">—</p></div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4"><p class="text-sm font-bold text-white/70">Less than 5</p><p id="cond-lt5" class="mt-1 text-xl font-black text-white/60">—</p></div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4"><p class="text-sm font-bold text-white/70">Equal to 5</p><p id="cond-eq5" class="mt-1 text-xl font-black text-white/60">—</p></div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4"><p class="text-sm font-bold text-white/70">In {1,2,6,9}</p><p id="cond-set" class="mt-1 text-xl font-black text-white/60">—</p></div>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <label for="mute-pick" class="block text-base font-bold text-white">Which condition does Mute pick from the manual?</label>
+              <select id="mute-pick" class="mt-3 w-full rounded-2xl border border-white/15 bg-[#0B0B0B] px-4 py-3 text-base font-bold text-white outline-none focus:border-[#FFD400]">
+                <option value="wait">Wait for the manual</option>
+                <option value="parity">Odd or even</option>
+                <option value="gt5">Greater than 5</option>
+                <option value="lt5">Less than 5</option>
+                <option value="set">In {1,2,6,9}</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="mt-6">
+              <label for="final-digit" class="block text-base font-bold text-white">Manual final digit (0-9, optional)</label>
+              <p class="mt-1 text-sm leading-6 text-white/55">Leave empty to keep the final digit intentionally not calculated.</p>
+              <select id="final-digit" class="mt-3 w-full rounded-2xl border border-white/15 bg-[#0B0B0B] px-4 py-3 text-base font-bold text-white outline-none focus:border-[#FFD400]">
+                <option value="">Not entered yet</option>
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+              </select>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button type="button" id="generate-btn" class="btn-gradient touch-target rounded-xl px-6 py-3 font-black">Generate briefing</button>
+              <button type="button" id="example-btn" class="btn-secondary touch-target rounded-xl border border-white/15 bg-white/5 px-6 py-3 font-black text-white">Load example</button>
+              <button type="button" id="reset-btn" class="btn-secondary touch-target rounded-xl border border-white/15 bg-white/5 px-6 py-3 font-black text-white">Reset</button>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-white/10 bg-[#121212] p-6 shadow-xl">
+            <h2 class="text-2xl font-black text-white">Briefing output</h2>
+            <div id="briefing-output" class="mt-6 rounded-2xl border border-white/10 bg-[#0B0B0B] p-5">
+              <p class="text-base leading-7 text-white/55">Press "Generate briefing" after the crew reads the live module.</p>
+            </div>
+            <p class="mt-4"><span class="badge badge-green">mechanism: community-multi-source</span> <span class="badge badge-red">exact table: exact-table-pending</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 pb-14" aria-labelledby="reference-title">
+        <h2 id="reference-title" class="text-2xl font-black text-white md:text-3xl">Demo reference data</h2>
+        <p class="mt-2 max-w-3xl text-base leading-7 text-white/65">Rendered from data/modules.json with the new readOrder, ruleSummary, and status fields. A silent inline fallback covers file:// preview.</p>
+        <div class="mt-5 overflow-x-auto rounded-2xl border border-white/10">
+          <table class="min-w-full border-collapse text-start text-base">
+            <caption class="sr-only">BOMBANANA Demo module reference data</caption>
+            <thead class="bg-[#1A1A1A]">
+              <tr>
+                <th scope="col" class="min-w-[150px] px-4 py-3 font-black text-[#FFD400]">Module type</th>
+                <th scope="col" class="min-w-[220px] px-4 py-3 font-black text-[#FFD400]">Read order</th>
+                <th scope="col" class="min-w-[240px] px-4 py-3 font-black text-[#FFD400]">Rule summary</th>
+                <th scope="col" class="min-w-[200px] px-4 py-3 font-black text-[#FFD400]">Status</th>
+              </tr>
+            </thead>
+                        <tbody id="module-tbody" class="divide-y divide-white/10 bg-[#0E0E0E]">
+              <tr>
+                <td class="px-4 py-4 align-top font-black text-white">Wires / Cable</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">
+              <ol>
+              <li>1. Wire count</li>              <li>2. Wire colours left to right</li>              <li>3. LED colour</li>
+              </ol>
+                </td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">Wire count plus colour order and LED colour select a manual row. The manual gives a target colour; Mute signs the position of that colour in the order Deaf reported.</td>
+                <td class="px-4 py-4 align-top leading-7">
+              <span class="badge badge-green mb-1">community-multi-source</span> <span class="badge badge-red">exact-table-pending</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top font-black text-white">D-pad / Direction</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">
+              <ol>
+              <li>1. Active LED colour</li>              <li>2. Centre value (number, or braille read by Blind)</li>              <li>3. Manual row</li>              <li>4. Direction from manual</li>
+              </ol>
+                </td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">Active LED colour plus the braille number Blind reads by feel selects a direction from the manual. Direction is interpreted from Blind Monkey&#x27;s left and right.</td>
+                <td class="px-4 py-4 align-top leading-7">
+              <span class="badge badge-green mb-1">community-multi-source</span> <span class="badge badge-red">exact-table-pending</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top font-black text-white">Numpad / Math</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">
+              <ol>
+              <li>1. Expression solved aloud</li>              <li>2. Raw result entered if required</li>              <li>3. New LED colour</li>              <li>4. Odd/even and comparison or set conditions</li>              <li>5. Manual final digit</li>
+              </ol>
+                </td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">The equation result may be entered first. Parity, LED colour, and comparison or set conditions then select a final digit from the manual. The keypad is jumbled.</td>
+                <td class="px-4 py-4 align-top leading-7">
+              <span class="badge badge-green mb-1">community-multi-source</span> <span class="badge badge-red">exact-table-pending</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 align-top font-black text-white">Switch Panel</td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">
+              <ol>
+              <li>1. Light-colour order</li>              <li>2. Full digit string</li>              <li>3. Manual rule group</li>              <li>4. Each digit judged one by one</li>              <li>5. All switches confirmed</li>              <li>6. Enter</li>
+              </ol>
+                </td>
+                <td class="px-4 py-4 align-top leading-7 text-white/75">A light-colour order selects a manual rule group. Each digit is judged one by one and the matching switch is set up or down. Enter locks every state at once.</td>
+                <td class="px-4 py-4 align-top leading-7">
+              <span class="badge badge-green mb-1">community-multi-source</span> <span class="badge badge-red">exact-table-pending</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-2 text-sm text-white/45">Source: data/modules.json</p>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 pb-14" aria-labelledby="how-title">
+        <h2 id="how-title" class="text-2xl font-black text-white md:text-3xl">How it works</h2>
+        <ol class="mt-6 grid gap-4 md:grid-cols-3">
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">1️⃣</span><p class="mt-2 text-base leading-7 text-white/75">Solve the expression aloud.</p></li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">2️⃣</span><p class="mt-2 text-base leading-7 text-white/75">Enter the raw result if required.</p></li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">3️⃣</span><p class="mt-2 text-base leading-7 text-white/75">Read the new LED.</p></li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">4️⃣</span><p class="mt-2 text-base leading-7 text-white/75">Classify the conditions: parity, greater / less, set membership.</p></li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">5️⃣</span><p class="mt-2 text-base leading-7 text-white/75">Enter the manual final digit on the jumbled pad.</p></li>
+        </ol>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 pb-14" aria-labelledby="related-title">
+        <h2 id="related-title" class="text-2xl font-black text-white">Related guides and tools</h2>
+        <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <a href="wires.html" class="card-hover rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">🔌</span><span class="mt-2 block font-black text-white">Wire Callout Builder</span></a>
+          <a href="switch-panel.html" class="card-hover rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">🎚️</span><span class="mt-2 block font-black text-white">Switch Panel Assistant</span></a>
+          <a href="dpad.html" class="card-hover rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">🎮</span><span class="mt-2 block font-black text-white">D-pad Reference</span></a>
+          <a href="../guides/module-callouts.html" class="card-hover rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">📡</span><span class="mt-2 block font-black text-white">Module Callouts</span></a>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 pb-16" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="text-2xl font-black text-white md:text-3xl">FAQ</h2>
+        <div class="mt-5 space-y-3">
+          <details class="rounded-2xl border border-white/10 bg-white/5 p-4"><summary class="touch-target flex cursor-pointer list-none items-center justify-between gap-3 text-base font-black text-white marker:content-none"><span>Why does the tool not compute the final digit?</span><span aria-hidden="true">＋</span></summary><p class="mt-3 text-base leading-7 text-white/70">The exact manual table is not public. The tool checks the branch facts and lets the manual holder enter the final digit.</p></details>
+          <details class="rounded-2xl border border-white/10 bg-white/5 p-4"><summary class="touch-target flex cursor-pointer list-none items-center justify-between gap-3 text-base font-black text-white marker:content-none"><span>What does "raw result entered" mean?</span><span aria-hidden="true">＋</span></summary><p class="mt-3 text-base leading-7 text-white/70">Some runs type the equation result first, then a new LED appears for the second lookup.</p></details>
+          <details class="rounded-2xl border border-white/10 bg-white/5 p-4"><summary class="touch-target flex cursor-pointer list-none items-center justify-between gap-3 text-base font-black text-white marker:content-none"><span>What happens when a result matches several conditions?</span><span aria-hidden="true">＋</span></summary><p class="mt-3 text-base leading-7 text-white/70">Mute decides using the manual and the LED colour. Blind reports only.</p></details>
+          <details class="rounded-2xl border border-white/10 bg-white/5 p-4"><summary class="touch-target flex cursor-pointer list-none items-center justify-between gap-3 text-base font-black text-white marker:content-none"><span>Does the tool work offline?</span><span aria-hidden="true">＋</span></summary><p class="mt-3 text-base leading-7 text-white/70">Yes. It uses an inline fallback identical to data/modules.json when the fetch fails under file://.</p></details>
+        </div>
+      </section>
+
+    <script>
+      (function () {
+        "use strict";
+        var resultInput = document.getElementById("result-input");
+        var resultError = document.getElementById("result-error");
+        var parityDisplay = document.getElementById("parity-display");
+        var condGt5 = document.getElementById("cond-gt5");
+        var condLt5 = document.getElementById("cond-lt5");
+        var condEq5 = document.getElementById("cond-eq5");
+        var condSet = document.getElementById("cond-set");
+        var finalDigit = document.getElementById("final-digit");
+        var mutePick = document.getElementById("mute-pick");
+        var rawRadios = document.querySelectorAll('input[name="raw-entered"]');
+        var expressionInput = document.getElementById("expression-input");
+        var lightSelect = document.getElementById("light-select");
+        var briefingOutput = document.getElementById("briefing-output");
+        var generateBtn = document.getElementById("generate-btn");
+        var exampleBtn = document.getElementById("example-btn");
+        var resetBtn = document.getElementById("reset-btn");
+        var tbody = document.getElementById("module-tbody");
+
+        function parseResult() {
+          var raw = resultInput.value.trim();
+          if (!raw) { return null; }
+          if (!/^-?\d+$/.test(raw)) { return null; }
+          var n = parseInt(raw, 10);
+          if (n < -9999 || n > 9999) { return null; }
+          return n;
+        }
+
+        function paintConditions() {
+          var n = parseResult();
+          resultError.classList.toggle("hidden", resultInput.value.trim() === "" || n !== null);
+          if (n === null) {
+            parityDisplay.textContent = "—";
+            var places = [condGt5, condLt5, condEq5, condSet];
+            places.forEach(function (el) { el.textContent = "—"; el.className = "mt-1 text-xl font-black text-white/60"; });
+            return;
+          }
+          parityDisplay.textContent = Math.abs(n) % 2 === 1 ? "Odd" : "Even";
+          var gt5 = n > 5;
+          var lt5 = n < 5;
+          var eq5 = n === 5;
+          var inSet = [1, 2, 6, 9].indexOf(n) !== -1;
+          var vals = [[condGt5, gt5], [condLt5, lt5], [condEq5, eq5], [condSet, inSet]];
+          vals.forEach(function (pair) {
+            pair[0].textContent = pair[1] ? "True" : "False";
+            pair[0].className = "mt-1 text-xl font-black " + (pair[1] ? "text-[#4ade80]" : "text-white/60");
+          });
+        }
+
+        function selectedRawEntered() {
+          var checked = document.querySelector('input[name="raw-entered"]:checked');
+          return checked ? checked.value : "no";
+        }
+
+        function conditionHits() {
+          var n = parseResult();
+          if (n === null) { return 0; }
+          var isOdd = Math.abs(n) % 2 === 1;
+            var hits = [isOdd, n > 5, n < 5, [1, 2, 6, 9].indexOf(n) !== -1];
+          return hits.filter(function (v) { return v; }).length;
+        }
+
+        function generate() {
+          var n = parseResult();
+          if (n === null) {
+            briefingOutput.textContent = "";
+            var err = document.createElement("p");
+            err.className = "text-base leading-7 text-[#FF5A3C]";
+            err.textContent = "Enter a valid equation result between -9999 and 9999.";
+            briefingOutput.appendChild(err);
+            return;
+          }
+          briefingOutput.textContent = "";
+          var expression = expressionInput.value.trim();
+          if (expression) {
+            var exp = document.createElement("p");
+            exp.className = "text-base leading-7 text-white/75";
+            exp.textContent = "Expression: " + expression;
+            briefingOutput.appendChild(exp);
+          }
+          var parity = Math.abs(n) % 2 === 1 ? "odd" : "even";
+          var rawEntered = selectedRawEntered();
+          var light = lightSelect.value;
+          var gt5 = n > 5;
+          var lt5 = n < 5;
+          var inSet = [1, 2, 6, 9].indexOf(n) !== -1;
+
+          var facts = document.createElement("p");
+          facts.className = "mt-4 text-base leading-7 text-white/85";
+          facts.textContent = "Result " + n + ", " + parity + ", " + light + " LED. Raw result entered: " + rawEntered + ".";
+          briefingOutput.appendChild(facts);
+
+          var cond = document.createElement("p");
+          cond.className = "mt-2 text-sm leading-6 text-white/65";
+          cond.textContent = "Greater than 5: " + gt5 + " · Less than 5: " + lt5 + " · Equal to 5: " + (n === 5) + " · In {1,2,6,9}: " + inSet + ". Mute pick: " + mutePick.options[mutePick.selectedIndex].textContent + ".";
+          briefingOutput.appendChild(cond);
+
+          var hitCount = conditionHits();
+          if (hitCount >= 2) {
+            var conflict = document.createElement("p");
+            conflict.className = "mt-4 rounded-2xl border border-[#FF5A3C]/40 bg-[#FF5A3C]/10 p-4 text-base leading-7 text-[#FF5A3C]";
+            conflict.textContent = "Result " + n + " matches more than one condition. Mute decides using the manual and the LED colour. Blind reports only.";
+            briefingOutput.appendChild(conflict);
+          }
+
+          if (finalDigit.value !== "") {
+            var finalOut = document.createElement("p");
+            finalOut.className = "mt-4 rounded-2xl border border-[#4ade80]/30 bg-[#4ade80]/10 p-4 text-base leading-7 text-white/85";
+            finalOut.textContent = "Final digit: " + finalDigit.value + ". Blind: find " + finalDigit.value + " wherever it appears on the jumbled pad. Press the digit, not the position.";
+            briefingOutput.appendChild(finalOut);
+          } else {
+            var pending = document.createElement("p");
+            pending.className = "mt-4 rounded-2xl border border-[#FFD400]/30 bg-[#FFD400]/10 p-4 text-base leading-7 text-white/80";
+            pending.textContent = "Final digit intentionally not calculated. exact-table-pending.";
+            briefingOutput.appendChild(pending);
+          }
+        }
+
+        function loadExample() {
+          expressionInput.value = "";
+          resultInput.value = "67";
+          document.querySelector('input[name="raw-entered"][value="yes"]').checked = true;
+          lightSelect.value = "yellow";
+          mutePick.value = "other";
+          finalDigit.value = "";
+          paintConditions();
+          generate();
+        }
+
+        function reset() {
+          expressionInput.value = "";
+          resultInput.value = "";
+          document.querySelector('input[name="raw-entered"][value="no"]').checked = true;
+          lightSelect.value = "yellow";
+          mutePick.value = "wait";
+          finalDigit.value = "";
+          paintConditions();
+          briefingOutput.textContent = "";
+          var p = document.createElement("p");
+          p.className = "text-base leading-7 text-white/55";
+          p.textContent = "Press \"Generate briefing\" after the crew reads the live module.";
+          briefingOutput.appendChild(p);
+        }
+
+        function renderModuleTable(modules) {
+          tbody.textContent = "";
+          modules.forEach(function (module) {
+            var tr = document.createElement("tr");
+            var name = document.createElement("td");
+            name.className = "px-4 py-4 align-top font-black text-white";
+            name.textContent = module.name;
+            var order = document.createElement("td");
+            order.className = "px-4 py-4 align-top leading-7 text-white/75";
+            var ol = document.createElement("ol");
+            (module.readOrder || []).forEach(function (step, i) {
+              var li = document.createElement("li");
+              li.textContent = (i + 1) + ". " + step;
+              ol.appendChild(li);
+            });
+            order.appendChild(ol);
+            var summary = document.createElement("td");
+            summary.className = "px-4 py-4 align-top leading-7 text-white/75";
+            summary.textContent = module.ruleSummary;
+            var status = document.createElement("td");
+            status.className = "px-4 py-4 align-top leading-7";
+            var badge1 = document.createElement("span");
+            badge1.className = "badge badge-green mb-1";
+            badge1.textContent = module.status || "community-multi-source";
+            var badge2 = document.createElement("span");
+            badge2.className = "badge badge-red";
+            badge2.textContent = module.exactTable || "exact-table-pending";
+            status.appendChild(badge1);
+            status.appendChild(document.createTextNode(" "));
+            status.appendChild(badge2);
+            tr.appendChild(name);
+            tr.appendChild(order);
+            tr.appendChild(summary);
+            tr.appendChild(status);
+            tbody.appendChild(tr);
+          });
+        }
+
+        document.querySelectorAll(".quick-digit").forEach(function (button) {
+          button.addEventListener("click", function () {
+            var current = resultInput.value;
+            if (current === "9999" || current.length >= 4) { return; }
+            resultInput.value += button.dataset.digit;
+            paintConditions();
+          });
+        });
+        resultInput.addEventListener("input", paintConditions);
+        generateBtn.addEventListener("click", generate);
+        exampleBtn.addEventListener("click", loadExample);
+        resetBtn.addEventListener("click", reset);
+
+        fetch("../data/modules.json", { cache: "no-store" })
+          .then(function (response) {
+            if (!response.ok) { throw new Error("modules fetch failed"); }
+            return response.json();
+          })
+          .then(function (data) {
+            if (!data || !Array.isArray(data.moduleTypes) || data.moduleTypes.length === 0) { throw new Error("modules payload empty"); }
+            renderModuleTable(data.moduleTypes);
+          })
+          .catch(function () { });
+        paintConditions();
+      })();
+    </script>
+    </main>
+
+    <footer class="border-t border-white/10 bg-[#121212]">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-4">
+        <div>
+          <p class="flex items-center gap-2 text-lg font-black text-white">
+            <span aria-hidden="true">🍌</span> BOMBANANA<span class="text-[#FFD400]">!</span>
+          </p>
+          <p class="mt-3 text-sm font-bold uppercase tracking-wider text-[#FFD400]">Independent fan site</p>
+          <p class="mt-3 text-sm leading-6 text-white/60">BOMBANANA! is an independent fan project. It is not affiliated with, endorsed by, or connected to the developer or publisher of the game.</p>
+          <p class="mt-4 text-sm leading-6 text-white/50"><a href="../privacy-policy/index.html" class="hover:text-[#FFD400]">Privacy Policy</a></p>
+        </div>
+        <nav aria-label="Footer pages">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white/80">Pages</h2>
+          <ul class="mt-3 space-y-2">
+            <li><a href="../index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Home</a></li>
+            <li><a href="../tools/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Tools</a></li>
+            <li><a href="../guides/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Guides</a></li>
+            <li><a href="../guides/roles.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Roles</a></li>
+            <li><a href="../verification.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Verification</a></li>
+            <li><a href="../release.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Release</a></li>
+            <li><a href="../about/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">About</a></li>
+            <li><a href="../contact/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Contact</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer tools">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white/80">Tools</h2>
+          <ul class="mt-3 space-y-2">
+            <li><a href="../tools/wires.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Wire Callout Builder</a></li>
+            <li><a href="../tools/numpad-math.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Math Module Helper</a></li>
+            <li><a href="../tools/switch-panel.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Switch Panel Assistant</a></li>
+            <li><a href="../tools/dpad.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">D-pad Reference</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer guides">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white/80">Guides</h2>
+          <ul class="mt-3 space-y-2">
+            <li><a href="../guides/getting-started.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Getting Started</a></li>
+            <li><a href="../guides/gestures.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Gestures</a></li>
+            <li><a href="../guides/checklist.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Checklist</a></li>
+            <li><a href="../guides/common-mistakes.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Common Mistakes</a></li>
+            <li><a href="../guides/roles.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Roles</a></li>
+            <li><a href="../guides/demo-levels.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Demo Levels</a></li>
+            <li><a href="../guides/free-mode-drills.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Free Mode Drills</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="border-t border-white/10 py-6">
+        <div class="mx-auto max-w-7xl px-4 text-center text-sm text-white/50">
+          <p>Content updated 2026-08-16</p>
+          <p class="mt-1">All game names, logos, and related marks belong to their respective owners.</p>
+        </div>
+      </div>
+    </footer>
+
+
+  </body>
+</html>

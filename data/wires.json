@@ -1,0 +1,42 @@
+{
+  "updated": "2026-08-16",
+  "wireCounts": [
+    3,
+    4,
+    "other"
+  ],
+  "lightColours": [
+    "red",
+    "yellow",
+    "blue",
+    "green",
+    "other"
+  ],
+  "wireColours": [
+    "red",
+    "yellow",
+    "blue",
+    "green",
+    "black",
+    "white",
+    "other",
+    "empty"
+  ],
+  "status": {
+    "mechanism": "community-multi-source",
+    "targetPositionRule": "community-single-source",
+    "lightToTargetMapping": "exact-table-pending"
+  },
+  "calloutTemplate": "Wires, {position}. {count} wires. Left to right: {colours}. {light} LED. Waiting for cut instruction.",
+  "example": {
+    "position": "top right",
+    "count": 4,
+    "light": "red",
+    "colours": [
+      "green",
+      "blue",
+      "red",
+      "yellow"
+    ]
+  }
+}

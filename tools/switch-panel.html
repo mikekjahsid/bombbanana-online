@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BOMBANANA Switch Panel Assistant — Up/Down Worksheet</title>
+    <meta name="description" content="Record the light order and digit string, judge each switch against a manual rule group, confirm every state, and get a safe Enter check for BOMBANANA switch panels.">
+    <link rel="canonical" href="https://bombbanana.online/tools/switch-panel.html">
+    <meta name="theme-color" content="#121212">
+    
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: { extend: { colors: { banana: "#FFD400", charcoal: "#1A1A1A", night: "#121212", ember: "#FF5A3C" } } }
+      };
+    </script>
+    <style>
+      :root { --banana: #FFD400; --charcoal: #1A1A1A; --night: #121212; --ember: #FF5A3C; }
+      body { background: #0B0B0B; color: #F7F5EE; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+      .card-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+      .card-hover:hover { transform: translateY(-6px); box-shadow: 0 18px 42px -18px rgba(255,90,60,.5); border-color: rgba(255,212,0,.55); }
+      .btn-gradient { background-image: linear-gradient(135deg,#FFD400,#FFB300); color:#1A1A1A; transition: filter .2s ease, transform .2s ease; }
+      .btn-gradient:hover { filter: brightness(1.06) saturate(1.05); transform: translateY(-2px); }
+      .btn-secondary { transition: transform .2s ease, border-color .2s ease, color .2s ease; }
+      .btn-secondary:hover { transform: translateY(-2px); border-color: rgba(255,212,0,.6); color:#FFD400; }
+      .touch-target { min-height: 44px; min-width: 44px; }
+      .skip-link:focus { left: 16px; top: 16px; }
+      .badge { display:inline-flex; align-items:center; border-radius:9999px; padding:.25rem .75rem; font-size:.75rem; font-weight:900; letter-spacing:.05em; text-transform:uppercase; }
+      .badge-green { background:rgba(34,197,94,.15); color:#4ade80; }
+      .badge-yellow { background:rgba(255,212,0,.12); color:#FFD400; }
+      .badge-red { background:rgba(255,90,60,.15); color:#FF5A3C; }
+      .badge-blue { background:rgba(96,165,250,.15); color:#93c5fd; }
+    </style>
+        <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Switch Panel Assistant",
+      "url": "https://bombbanana.online/tools/switch-panel.html",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Record the light order and digit string, judge each BOMBANANA switch against a manual rule group, confirm every state, and get a safe Enter check.",
+      "featureList": ["Six-slot light order recorder", "Digit string worksheet", "Provisional up/down judgements", "Confirm-every-switch Enter gate", "Copy summary"]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Does this tool know the colour-to-group mapping?", "acceptedAnswer": { "@type": "Answer", "text": "No. The mapping is exact-table-pending. You select the rule group that the in-game manual gives you." } },
+        { "@type": "Question", "name": "Why does Enter stay red until every row is confirmed?", "acceptedAnswer": { "@type": "Answer", "text": "Enter locks every switch state at once. One unconfirmed switch is enough to fail the panel." } },
+        { "@type": "Question", "name": "What does the yellow-light rule mean?", "acceptedAnswer": { "@type": "Answer", "text": "Community-single-source: compare the yellow digit with the red digit. Verify it against the manual before flipping." } }
+      ]
+    }
+    </script>
+</head>
+  <body class="min-h-screen antialiased">
+    <a href="#main" class="skip-link fixed left-[-999px] z-[100] rounded-xl bg-[#FFD400] px-4 py-2 font-bold text-[#1A1A1A]">Skip to main content</a>
+
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-[#121212]/95 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+        <a href="../index.html" class="flex min-h-11 items-center gap-2 rounded-xl text-white" aria-label="BOMBANANA! Guides &amp; Tools home">
+          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFD400] text-2xl shadow-lg shadow-[#FFD400]/20" aria-hidden="true">🍌</span>
+          <span class="text-lg font-black tracking-tight">BOMBANANA<span class="text-[#FFD400]">!</span></span>
+        </a>
+        <nav aria-label="Main navigation" class="hidden items-center gap-1 md:flex">
+          <a href="../index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Home</a>
+          <a href="../tools/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white">Tools</a>
+          <a href="../guides/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Guides</a>
+          <a href="../guides/roles.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Roles</a>
+          <a href="../verification.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Verification</a>
+          <a href="../release.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Release</a>
+          <a href="../about/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">About</a>
+          <a href="../contact/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Contact</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <details class="relative md:hidden">
+            <summary class="touch-target flex cursor-pointer list-none items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white marker:content-none" aria-label="Open menu">
+              <span aria-hidden="true">☰</span>
+            </summary>
+            <div class="absolute right-0 top-12 w-56 rounded-2xl border border-white/10 bg-[#121212] p-2 shadow-2xl">
+              <a href="../index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Home</a>
+              <a href="../tools/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white">Tools</a>
+              <a href="../guides/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Guides</a>
+              <a href="../guides/roles.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Roles</a>
+              <a href="../verification.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Verification</a>
+              <a href="../release.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Release</a>
+              <a href="../about/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">About</a>
+              <a href="../contact/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Contact</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="mx-auto max-w-7xl px-4 pt-6">
+        <nav aria-label="Breadcrumb" class="text-sm text-white/60">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a href="../index.html" class="touch-target inline-flex items-center rounded-lg hover:text-[#FFD400]">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="index.html" class="touch-target inline-flex items-center rounded-lg hover:text-[#FFD400]">Tools</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="font-semibold text-white/90">Switch Panel Assistant</li>
+          </ol>
+        </nav>
+      </div>
+
+      <section class="mx-auto max-w-7xl px-4 py-10">
+        <p class="text-sm font-bold uppercase tracking-wider text-[#FF5A3C]">Updated 2026-08-16</p>
+        <h1 class="mt-2 text-4xl font-black tracking-tight text-white md:text-5xl">Switch Panel Assistant</h1>
+        <p class="mt-4 max-w-3xl text-base leading-7 text-white/70 md:text-lg">Record the light order and digit string, judge each switch one by one against the manual rule group, and keep Enter locked until every row is confirmed.</p>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 pb-14" aria-labelledby="tool-title">
+        <div class="grid gap-6 lg:grid-cols-2">
+          <div class="rounded-3xl border border-white/10 bg-[#161616] p-6 shadow-xl">
+            <h2 id="tool-title" class="text-2xl font-black text-white">Panel inputs</h2>
+
+            <div class="mt-6">
+              <label for="position-input" class="block text-base font-bold text-white">Module position</label>
+              <input id="position-input" type="text" autocomplete="off" placeholder="bottom left" value="bottom left" class="mt-3 w-full rounded-2xl border border-white/15 bg-[#0B0B0B] px-4 py-3 text-lg font-black text-white outline-none focus:border-[#FFD400]">
+            </div>
+
+            <div class="mt-6">
+              <span class="block text-base font-bold text-white">Light order</span>
+              <p class="mt-1 text-sm leading-6 text-white/55">Click each slot to cycle red / yellow / blue / green / other / empty.</p>
+              <div id="light-slots" class="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6"></div>
+              <p class="mt-3 text-base leading-7 text-white/75">Sequence: <span id="light-order-text" class="font-black text-[#FFD400]">empty, empty, empty, empty, empty, empty</span></p>
+            </div>
+
+            <div class="mt-6">
+              <label for="digit-string" class="block text-base font-bold text-white">Digit string</label>
+              <p id="digit-help" class="mt-1 text-sm leading-6 text-white/55">Digits only, 1-12 characters.</p>
+              <input id="digit-string" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="8972" value="8972" class="mt-3 w-full rounded-2xl border border-white/15 bg-[#0B0B0B] px-4 py-3 text-lg font-black text-white outline-none focus:border-[#FFD400]" aria-describedby="digit-help">
+            </div>
+
+            <div class="mt-6">
+              <label for="rule-group" class="block text-base font-bold text-white">Rule group from the manual</label>
+              <select id="rule-group" class="mt-3 w-full rounded-2xl border border-white/15 bg-[#0B0B0B] px-4 py-3 text-base font-bold text-white outline-none focus:border-[#FFD400]"></select>
+              <p id="rule-status" class="mt-2 text-sm leading-6 text-white/55"></p>
+            </div>
+
+            <div id="red-number-box" class="mt-6 hidden">
+              <label for="red-number" class="block text-base font-bold text-white">Red-light number</label>
+              <p class="mt-1 text-sm leading-6 text-white/55">Shown because the light order contains yellow and the selected rule compares with the red-light number.</p>
+              <input id="red-number" type="number" min="0" max="9" value="5" class="mt-3 w-full rounded-2xl border border-white/15 bg-[#0B0B0B] px-4 py-3 text-lg font-black text-white outline-none focus:border-[#FFD400]">
+                <label for="compare-direction" class="mt-4 block text-base font-bold text-white">Comparison direction</label>
+                <select id="compare-direction" class="mt-3 w-full rounded-2xl border border-white/15 bg-[#0B0B0B] px-4 py-3 text-base font-bold text-white outline-none focus:border-[#FFD400]">
+                  <option value="unknown" selected>Direction unknown — manual decision</option>
+                  <option value="greater">Yellow digit greater than red digit</option>
+                  <option value="less">Yellow digit less than red digit</option>
+                </select>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button type="button" id="build-btn" class="btn-gradient touch-target rounded-xl px-6 py-3 font-black">Build worksheet</button>
+              <button type="button" id="reset-btn" class="btn-secondary touch-target rounded-xl border border-white/15 bg-white/5 px-6 py-3 font-black text-white">Reset</button>
+              <button type="button" id="copy-btn" class="btn-secondary touch-target rounded-xl border border-white/15 bg-white/5 px-6 py-3 font-black text-white">Copy summary</button>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-white/10 bg-[#121212] p-6 shadow-xl">
+            <h2 class="text-2xl font-black text-white">Worksheet</h2>
+            <div id="worksheet-output" class="mt-6 rounded-2xl border border-white/10 bg-[#0B0B0B] p-5">
+              <p class="text-base leading-7 text-white/55">Press "Build worksheet" to create the rows.</p>
+            </div>
+            <div id="enter-gate" class="mt-5 hidden rounded-2xl border p-5 text-base font-black leading-7"></div>
+            <p class="mt-4 text-sm leading-6 text-white/60">If an earlier switch is wrong, use your go-back gesture and revisit that exact switch.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 pb-14" aria-labelledby="how-title">
+        <h2 id="how-title" class="text-2xl font-black text-white md:text-3xl">How the worksheet works</h2>
+        <ol class="mt-6 grid gap-4 md:grid-cols-4">
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">1️⃣</span><p class="mt-2 text-base leading-7 text-white/75">Record the light order and full digit string.</p></li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">2️⃣</span><p class="mt-2 text-base leading-7 text-white/75">Select the rule group from the in-game manual.</p></li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">3️⃣</span><p class="mt-2 text-base leading-7 text-white/75">Judge each digit one by one and confirm its switch state.</p></li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">4️⃣</span><p class="mt-2 text-base leading-7 text-white/75">Press Enter only when the gate turns green.</p></li>
+        </ol>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 pb-14" aria-labelledby="related-title">
+        <h2 id="related-title" class="text-2xl font-black text-white">Related links</h2>
+        <div class="mt-5 grid gap-4 md:grid-cols-3">
+          <a href="../guides/switch-panels.html" class="card-hover rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">🎚️</span><span class="mt-2 block font-black text-white">Switch Panels Guide</span></a>
+          <a href="../guides/module-callouts.html" class="card-hover rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">📡</span><span class="mt-2 block font-black text-white">Module Callouts</span></a>
+          <a href="../guides/checklist.html" class="card-hover rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">✅</span><span class="mt-2 block font-black text-white">Pre-Game Checklist</span></a>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 pb-16" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="text-2xl font-black text-white md:text-3xl">FAQ</h2>
+        <div class="mt-5 space-y-3">
+          <details class="rounded-2xl border border-white/10 bg-white/5 p-4"><summary class="touch-target flex cursor-pointer list-none items-center justify-between gap-3 text-base font-black text-white marker:content-none"><span>Does this tool know the colour-to-group mapping?</span><span aria-hidden="true">＋</span></summary><p class="mt-3 text-base leading-7 text-white/70">No. The mapping is exact-table-pending. You select the rule group that the in-game manual gives you.</p></details>
+          <details class="rounded-2xl border border-white/10 bg-white/5 p-4"><summary class="touch-target flex cursor-pointer list-none items-center justify-between gap-3 text-base font-black text-white marker:content-none"><span>Why does Enter stay red until every row is confirmed?</span><span aria-hidden="true">＋</span></summary><p class="mt-3 text-base leading-7 text-white/70">Enter locks every switch state at once. One unconfirmed switch is enough to fail the panel.</p></details>
+          <details class="rounded-2xl border border-white/10 bg-white/5 p-4"><summary class="touch-target flex cursor-pointer list-none items-center justify-between gap-3 text-base font-black text-white marker:content-none"><span>What does the yellow-light rule mean?</span><span aria-hidden="true">＋</span></summary><p class="mt-3 text-base leading-7 text-white/70">Community-single-source: compare the yellow digit with the red digit. Verify it against the manual before flipping.</p></details>
+        </div>
+      </section>
+
+    <script>
+      (function () {
+        "use strict";
+        var SWITCH_DATA = {"updated": "2026-08-16", "lightColours": ["red", "yellow", "blue", "green", "other"], "ruleGroups": [{"id": "unknown", "label": "I have not found the group yet", "status": "exact-table-pending"}, {"id": "gt5", "label": "Greater than 5", "status": "community-multi-source"}, {"id": "redCompare", "label": "Compare with the red-light number", "status": "community-multi-source"}, {"id": "set1269", "label": "In the set {1,2,6,9}", "status": "community-single-source"}, {"id": "parity", "label": "Odd or even", "status": "community-multi-source"}], "status": {"mechanism": "community-multi-source", "colourToGroupMapping": "exact-table-pending", "yellowRedRule": "community-single-source"}, "calloutTemplate": "Switches, {position}. Light order: {lights}. Digit string: {digits}. Waiting for switch states before Enter."};
+        var cycleColours = SWITCH_DATA.lightColours.concat(["empty"]);
+        var lightState = ["empty", "empty", "empty", "empty", "empty", "empty"];
+        var lightSlots = document.getElementById("light-slots");
+        var lightOrderText = document.getElementById("light-order-text");
+        var ruleGroup = document.getElementById("rule-group");
+        var ruleStatus = document.getElementById("rule-status");
+        var redNumberBox = document.getElementById("red-number-box");
+        var redNumber = document.getElementById("red-number");
+        var compareDirection = document.getElementById("compare-direction");
+        var digitString = document.getElementById("digit-string");
+        var positionInput = document.getElementById("position-input");
+        var worksheetOutput = document.getElementById("worksheet-output");
+        var enterGate = document.getElementById("enter-gate");
+        var buildBtn = document.getElementById("build-btn");
+        var resetBtn = document.getElementById("reset-btn");
+        var copyBtn = document.getElementById("copy-btn");
+        var userTouched = false;
+        var rulesById = {};
+        SWITCH_DATA.ruleGroups.forEach(function (rule) { rulesById[rule.id] = rule; });
+
+        function cap(value) { return value.charAt(0).toUpperCase() + value.slice(1); }
+
+        function renderLightSlots() {
+          lightSlots.textContent = "";
+          for (var i = 0; i < 6; i++) {
+            (function (slotIndex) {
+              var button = document.createElement("button");
+              button.type = "button";
+              button.className = "light-slot touch-target rounded-xl border border-white/15 bg-white/5 px-2 py-2 text-sm font-black text-white hover:border-[#FFD400]";
+              button.setAttribute("aria-label", "Light slot " + (slotIndex + 1));
+              function paint() { button.textContent = cap(lightState[slotIndex]); }
+              paint();
+              button.addEventListener("click", function () {
+                userTouched = true;
+                var current = cycleColours.indexOf(lightState[slotIndex]);
+                lightState[slotIndex] = cycleColours[(current + 1) % cycleColours.length];
+                paint();
+                paintLightOrder();
+                syncRedNumberBox();
+              });
+              lightSlots.appendChild(button);
+            })(i);
+          }
+          paintLightOrder();
+        }
+
+        function paintLightOrder() {
+          lightOrderText.textContent = lightState.map(cap).join(", ");
+        }
+
+        function hasYellow() { return lightState.indexOf("yellow") !== -1; }
+
+        function syncRedNumberBox() {
+          redNumberBox.classList.toggle("hidden", !(hasYellow() && ruleGroup.value === "redCompare"));
+        }
+
+        function renderRuleGroups() {
+          ruleGroup.textContent = "";
+          SWITCH_DATA.ruleGroups.forEach(function (rule) {
+            var opt = document.createElement("option");
+            opt.value = rule.id;
+            opt.textContent = rule.label;
+            ruleGroup.appendChild(opt);
+          });
+          ruleGroup.value = "unknown";
+          paintRuleStatus();
+          syncRedNumberBox();
+        }
+
+        function paintRuleStatus() {
+          var rule = rulesById[ruleGroup.value];
+          if (!rule) { ruleStatus.textContent = ""; return; }
+          if (rule.status === "exact-table-pending") {
+            ruleStatus.textContent = "Status: exact-table-pending. This worksheet will not judge the group.";
+          } else if (rule.status === "community-single-source") {
+            ruleStatus.textContent = "Status: community-single-source. Provisional only; verify against the manual.";
+          } else {
+            ruleStatus.textContent = "Status: community-multi-source. Provisional only; verify against the manual.";
+          }
+        }
+
+        function judgement(ruleId, digit, red) {
+          if (ruleId === "gt5") { return digit > 5; }
+          if (ruleId === "redCompare") {
+            var dir = compareDirection.value;
+            if (dir === "unknown") { return null; }
+            return dir === "greater" ? digit > red : digit < red;
+          }
+          if (ruleId === "set1269") { return [1, 2, 6, 9].indexOf(digit) !== -1; }
+          if (ruleId === "parity") { return digit % 2 === 1; }
+          return null;
+        }
+
+        function cleanDigits() {
+          digitString.value = digitString.value.replace(/[^0-9]/g, "").slice(0, 12);
+        }
+
+        function build() {
+          cleanDigits();
+          var digits = digitString.value;
+          if (!digits) {
+            worksheetOutput.textContent = "";
+            var err = document.createElement("p");
+            err.className = "text-base leading-7 text-[#FF5A3C]";
+            err.textContent = "Enter a digit string with 1-12 digits.";
+            worksheetOutput.appendChild(err);
+            enterGate.classList.add("hidden");
+            return;
+          }
+          var position = positionInput.value.trim() || "bottom left";
+          var lights = lightState.map(cap).join(", ");
+          var ruleId = ruleGroup.value;
+          var rule = rulesById[ruleId];
+          var red = parseInt(redNumber.value, 10);
+          if (isNaN(red) || red < 0 || red > 9) { red = 5; redNumber.value = "5"; }
+
+          var callout = "Switches, " + position + ". Light order: " + lights + ". Digit string: " + digits + ". Waiting for switch states before Enter.";
+
+          worksheetOutput.textContent = "";
+          var heading = document.createElement("p");
+          heading.className = "text-base leading-7 text-white/85";
+          heading.textContent = callout;
+          worksheetOutput.appendChild(heading);
+
+          if (hasYellow()) {
+            var yellowBox = document.createElement("p");
+            yellowBox.className = "mt-4 rounded-2xl border border-[#FFD400]/40 bg-[#FFD400]/10 p-4 text-sm leading-6 text-white/80";
+            yellowBox.textContent = "Yellow-light rule: compare the yellow digit with the red digit. This rule is community-single-source.";
+            worksheetOutput.appendChild(yellowBox);
+          }
+
+          if (ruleId === "unknown") {
+            var blank = document.createElement("p");
+            blank.className = "mt-4 rounded-2xl border border-[#FFD400]/30 bg-[#FFD400]/10 p-4 text-sm leading-6 text-white/75";
+            blank.textContent = "Rule group not found yet. No automatic judgement is shown. Re-read the light order and use the manual.";
+            worksheetOutput.appendChild(blank);
+          } else {
+            var prov = document.createElement("p");
+            prov.className = "mt-4 rounded-2xl border border-[#FFD400]/30 bg-[#FFD400]/10 p-4 text-sm leading-6 text-white/75";
+            prov.textContent = "Provisional result. You selected this rule group - verify it against the in-game manual before flipping.";
+            worksheetOutput.appendChild(prov);
+            var convention = document.createElement("p");
+            convention.className = "mt-2 text-xs leading-6 text-white/55";
+            convention.textContent = "Worksheet convention: condition true shows provisional Up, condition false shows provisional Down. The manual decides the real state. redCompare uses the comparison direction you selected from the manual.";
+            worksheetOutput.appendChild(convention);
+          }
+
+          var list = document.createElement("div");
+          list.className = "mt-4 space-y-3";
+          for (var i = 0; i < digits.length; i++) {
+            (function (digit, index) {
+              var row = document.createElement("div");
+              row.className = "rounded-2xl border border-white/10 bg-white/5 p-4";
+              var label = document.createElement("label");
+              label.className = "flex items-start gap-3 cursor-pointer";
+              var box = document.createElement("input");
+              box.type = "checkbox";
+              box.className = "confirm-switch mt-1 h-6 w-6 shrink-0 accent-[#FFD400]";
+              box.setAttribute("aria-label", "Confirm switch " + (index + 1));
+              var text = document.createElement("span");
+              text.className = "text-base leading-7 text-white/75";
+              var judgementText = "Manual decision";
+          if (ruleId !== "unknown") {
+            var condition = judgement(ruleId, digit, red);
+            if (condition === null) {
+              text.textContent = "Digit " + (index + 1) + " = " + digit + " — up or down? Manual decision: ___";
+              judgementText = "Manual decision";
+            } else {
+              var state = condition ? "Up" : "Down";
+              text.innerHTML = "<span class='font-black text-white'>Digit " + (index + 1) + " = " + digit + "</span> — provisional <span class='font-black " + (condition ? "text-[#4ade80]" : "text-[#FF5A3C]") + "'>" + state + "</span> — verify against the manual.";
+              judgementText = "Provisional " + state;
+            }
+          } else {
+            text.textContent = "Digit " + (index + 1) + " = " + digit + " — up or down? Manual decision: ___";
+          }
+          row.setAttribute("data-digit", String(digit));
+          row.setAttribute("data-state", judgementText);
+          label.appendChild(box);
+              label.appendChild(text);
+              row.appendChild(label);
+              list.appendChild(row);
+              box.addEventListener("change", updateGate);
+            })(parseInt(digits[i], 10), i);
+          }
+          worksheetOutput.appendChild(list);
+          updateGate();
+        }
+
+        function updateGate() {
+          var boxes = worksheetOutput.querySelectorAll(".confirm-switch");
+          if (!boxes.length) { enterGate.classList.add("hidden"); return; }
+          var all = true;
+          boxes.forEach(function (box) { if (!box.checked) { all = false; } });
+          enterGate.classList.remove("hidden");
+          if (all) {
+            enterGate.className = "mt-5 rounded-2xl border border-[#4ade80]/40 bg-[#4ade80]/10 p-5 text-base font-black leading-7 text-[#4ade80]";
+            enterGate.textContent = "All switches confirmed — safe to press Enter.";
+          } else {
+            enterGate.className = "mt-5 rounded-2xl border border-[#FF5A3C]/40 bg-[#FF5A3C]/10 p-5 text-base font-black leading-7 text-[#FF5A3C]";
+            enterGate.textContent = "Not confirmed — do NOT press Enter. Enter locks every switch at once.";
+          }
+        }
+
+        function copyText(text) {
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) { }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(fallback);
+          } else {
+            fallback();
+          }
+        }
+
+        function reset() {
+          positionInput.value = "bottom left";
+          digitString.value = "8972";
+          lightState = ["empty", "empty", "empty", "empty", "empty", "empty"];
+          renderLightSlots();
+          ruleGroup.value = "unknown";
+          paintRuleStatus();
+          redNumber.value = "5";
+          syncRedNumberBox();
+          worksheetOutput.textContent = "";
+          var p = document.createElement("p");
+          p.className = "text-base leading-7 text-white/55";
+          p.textContent = "Press \"Build worksheet\" to create the rows.";
+          worksheetOutput.appendChild(p);
+          enterGate.classList.add("hidden");
+          compareDirection.value = "unknown";
+        }
+
+        function buildSummaryText() {
+          var lines = [];
+          var heading = worksheetOutput.querySelector("p");
+          if (heading) { lines.push(heading.textContent); }
+          var rows = worksheetOutput.querySelectorAll("[data-digit]");
+          for (var i = 0; i < rows.length; i++) {
+            var row = rows[i];
+            var box = row.querySelector(".confirm-switch");
+            var state = row.getAttribute("data-state") || "Manual decision";
+            var confirm = box && box.checked ? "Confirm: yes" : "Confirm: no";
+            lines.push("Digit " + (i + 1) + " = " + row.getAttribute("data-digit") + " — " + state + " — " + confirm);
+          }
+          if (enterGate.textContent) { lines.push(enterGate.textContent); }
+          return lines.join("\n");
+        }
+
+        function applyData(data) {
+          SWITCH_DATA = data;
+          cycleColours = data.lightColours.concat(["empty"]);
+          rulesById = {};
+          data.ruleGroups.forEach(function (rule) { rulesById[rule.id] = rule; });
+        }
+
+        function loadData(data) {
+          applyData(data);
+          renderLightSlots();
+          renderRuleGroups();
+          reset();
+        }
+        function markTouched() { userTouched = true; }
+        positionInput.addEventListener("input", markTouched);
+        digitString.addEventListener("input", function () { markTouched(); cleanDigits(); });
+        ruleGroup.addEventListener("change", function () { markTouched(); paintRuleStatus(); syncRedNumberBox(); });
+        compareDirection.addEventListener("change", markTouched);
+        redNumber.addEventListener("input", markTouched);
+        buildBtn.addEventListener("click", function () { markTouched(); build(); });
+        resetBtn.addEventListener("click", function () { markTouched(); reset(); });
+        copyBtn.addEventListener("click", function () { copyText(buildSummaryText()); });
+
+        loadData(SWITCH_DATA);
+        fetch("../data/switches.json", { cache: "no-store" })
+          .then(function (response) {
+            if (!response.ok) { throw new Error("switches fetch failed"); }
+            return response.json();
+          })
+          .then(function (data) {
+            if (!data || !Array.isArray(data.ruleGroups)) { throw new Error("switches payload empty"); }
+            applyData(data);
+            if (!userTouched) { renderLightSlots(); renderRuleGroups(); reset(); }
+          })
+          .catch(function () {
+            applyData(SWITCH_DATA);
+            if (!userTouched) { renderLightSlots(); renderRuleGroups(); reset(); }
+          });
+      })();
+    </script>
+    </main>
+
+    <footer class="border-t border-white/10 bg-[#121212]">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-4">
+        <div>
+          <p class="flex items-center gap-2 text-lg font-black text-white">
+            <span aria-hidden="true">🍌</span> BOMBANANA<span class="text-[#FFD400]">!</span>
+          </p>
+          <p class="mt-3 text-sm font-bold uppercase tracking-wider text-[#FFD400]">Independent fan site</p>
+          <p class="mt-3 text-sm leading-6 text-white/60">BOMBANANA! is an independent fan project. It is not affiliated with, endorsed by, or connected to the developer or publisher of the game.</p>
+          <p class="mt-4 text-sm leading-6 text-white/50"><a href="../privacy-policy/index.html" class="hover:text-[#FFD400]">Privacy Policy</a></p>
+        </div>
+        <nav aria-label="Footer pages">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white/80">Pages</h2>
+          <ul class="mt-3 space-y-2">
+            <li><a href="../index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Home</a></li>
+            <li><a href="../tools/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Tools</a></li>
+            <li><a href="../guides/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Guides</a></li>
+            <li><a href="../guides/roles.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Roles</a></li>
+            <li><a href="../verification.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Verification</a></li>
+            <li><a href="../release.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Release</a></li>
+            <li><a href="../about/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">About</a></li>
+            <li><a href="../contact/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Contact</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer tools">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white/80">Tools</h2>
+          <ul class="mt-3 space-y-2">
+            <li><a href="../tools/wires.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Wire Callout Builder</a></li>
+            <li><a href="../tools/numpad-math.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Math Module Helper</a></li>
+            <li><a href="../tools/switch-panel.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Switch Panel Assistant</a></li>
+            <li><a href="../tools/dpad.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">D-pad Reference</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer guides">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white/80">Guides</h2>
+          <ul class="mt-3 space-y-2">
+            <li><a href="../guides/getting-started.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Getting Started</a></li>
+            <li><a href="../guides/gestures.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Gestures</a></li>
+            <li><a href="../guides/checklist.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Checklist</a></li>
+            <li><a href="../guides/common-mistakes.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Common Mistakes</a></li>
+            <li><a href="../guides/roles.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Roles</a></li>
+            <li><a href="../guides/demo-levels.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Demo Levels</a></li>
+            <li><a href="../guides/free-mode-drills.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Free Mode Drills</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="border-t border-white/10 py-6">
+        <div class="mx-auto max-w-7xl px-4 text-center text-sm text-white/50">
+          <p>Content updated 2026-08-16</p>
+          <p class="mt-1">All game names, logos, and related marks belong to their respective owners.</p>
+        </div>
+      </div>
+    </footer>
+
+
+  </body>
+</html>

@@ -1,0 +1,478 @@
+{
+  "updated": "2026-08-16",
+  "statusLevels": {
+    "official-confirmed": "Official: Steam store page or developer announcement",
+    "community-multi-source": "Community: two or more independent sources agree",
+    "community-single-source": "Community: one source only",
+    "exact-table-pending": "Mechanism known, exact table not public"
+  },
+  "claims": [
+    {
+      "id": "fixed-3",
+      "claim": "BOMBANANA! requires exactly 3 players.",
+      "status": "official-confirmed",
+      "sources": [
+        {
+          "label": "Steam Demo page",
+          "url": "https://store.steampowered.com/app/4747510/BOMBANANA_Demo/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": "Fixed crew size shown on the official Demo page."
+    },
+    {
+      "id": "three-roles",
+      "claim": "The crew is Blind, Deaf, and Mute Monkey with different sensory limits.",
+      "status": "official-confirmed",
+      "sources": [
+        {
+          "label": "Steam Demo page",
+          "url": "https://store.steampowered.com/app/4747510/BOMBANANA_Demo/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": "Official Demo copy names the three fixed roles."
+    },
+    {
+      "id": "release-date",
+      "claim": "Full game releases on 2 September 2026.",
+      "status": "official-confirmed",
+      "sources": [
+        {
+          "label": "Steam full-game page",
+          "url": "https://store.steampowered.com/app/4656000/BOMBANANA/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": "Date shown on the official Steam full-game page."
+    },
+    {
+      "id": "languages-15",
+      "claim": "Full game supports 15 languages.",
+      "status": "official-confirmed",
+      "sources": [
+        {
+          "label": "Steam full-game page",
+          "url": "https://store.steampowered.com/app/4656000/BOMBANANA/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "achievements",
+      "claim": "Full game lists Steam Achievements and Family Sharing.",
+      "status": "official-confirmed",
+      "sources": [
+        {
+          "label": "Steam full-game page",
+          "url": "https://store.steampowered.com/app/4656000/BOMBANANA/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "demo-7-tiers",
+      "claim": "The Demo has 7 difficulty tiers.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "Game8 review",
+          "url": "https://game8.co/reviews/bombanana/bombanana-had-me-defusing-bombs-blind-deaf-and-im-having-a-blast",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "four-modules",
+      "claim": "Verified Demo set: Wires, D-pad, Numpad/Math, Switch Panel.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "bombanana.org",
+          "url": "https://bombanana.org/puzzle-modules/",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "braille-embedded",
+      "claim": "Braille is a value inside other modules, not a standalone module.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "bombanana.org",
+          "url": "https://bombanana.org/puzzle-modules/",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "allthings",
+          "url": "https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "wires-read-order",
+      "claim": "Wires: count → colours left to right → LED colour.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "allthings",
+          "url": "https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "wires-position",
+      "claim": "Manual gives a target colour; Mute signs that colour's position in the reported order.",
+      "status": "community-single-source",
+      "sources": [
+        {
+          "label": "doyo",
+          "url": "https://www.doyo.cn/article/548159",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": "One source only; do not present as multi-source fact."
+    },
+    {
+      "id": "wires-3-4",
+      "claim": "3-wire and 4-wire panels can use different manual rows.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "allthings",
+          "url": "https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "wires-empty-slots",
+      "claim": "Some panels may have empty slots.",
+      "status": "community-single-source",
+      "sources": [
+        {
+          "label": "bombanana.wiki",
+          "url": "https://bombanana.wiki/guides/beginner/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "dpad-read-order",
+      "claim": "D-pad: active LED colour → centre value → manual direction.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "allthings",
+          "url": "https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "dpad-blind-only",
+      "claim": "Only Blind Monkey reads braille; other roles wait for the tactile report.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "allthings",
+          "url": "https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "bombanana.wiki",
+          "url": "https://bombanana.wiki/guides/beginner/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "dpad-perspective",
+      "claim": "Directions use Blind Monkey's left and right.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "allthings",
+          "url": "https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "numpad-two-stage",
+      "claim": "The raw equation result may be entered first, then a new LED appears.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "doyo",
+          "url": "https://www.doyo.cn/article/548159",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "numpad-conditions",
+      "claim": "Parity, LED colour, and greater/less or set conditions feed the manual lookup.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "Harper's Bazaar",
+          "url": "https://www.harpersbazaar.com/tw/life/3c/g71912446/steam-bombanana/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "numpad-jumbled",
+      "claim": "The numpad is jumbled; press the digit wherever it appears, not the position.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "allthings",
+          "url": "https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "numpad-conflict",
+      "claim": "A result can match several conditions; Mute decides from the manual, Blind reports only.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "Harper's Bazaar",
+          "url": "https://www.harpersbazaar.com/tw/life/3c/g71912446/steam-bombanana/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "switch-read-order",
+      "claim": "Switches: light-colour order → full digit string → each switch one by one.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "allthings",
+          "url": "https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "switch-enter",
+      "claim": "Enter locks every switch state at once; confirm all before pressing.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "bombanana.org",
+          "url": "https://bombanana.org/puzzle-modules/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "switch-yellow-red",
+      "claim": "Yellow rule compares the yellow digit with the red digit.",
+      "status": "community-single-source",
+      "sources": [
+        {
+          "label": "doyo",
+          "url": "https://www.doyo.cn/article/548159",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": "Single source only; highlighted wherever the yellow rule is shown."
+    },
+    {
+      "id": "switch-rule-styles",
+      "claim": "Rule styles include >5, compare with red number, set membership, odd/even.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "current site plan",
+          "url": "https://bombbanana.online/",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": "Current site plan is internal and is not counted as independent corroboration."
+    },
+    {
+      "id": "error-state-change",
+      "claim": "A wrong input can change LED, number, or stage; re-read the module.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "allthings",
+          "url": "https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "free-mode-drills",
+      "claim": "Free Mode can be used for single-module drills and role rotation.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "bombanana.wiki",
+          "url": "https://bombanana.wiki/guides/beginner/",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "allthings",
+          "url": "https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "demo-level-route",
+      "claim": "Level 1-7 escalation route: wires → multi-module → math → switches → stress test.",
+      "status": "community-single-source",
+      "sources": [
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": "Single source only; presented as a training map, not a fixed answer key."
+    },
+    {
+      "id": "mistake-limit",
+      "claim": "Early campaign levels are strict; later levels allow more mistakes.",
+      "status": "community-multi-source",
+      "sources": [
+        {
+          "label": "bombanana.wiki",
+          "url": "https://bombanana.wiki/guides/beginner/",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "allthings",
+          "url": "https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "notes": ""
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "blind-hear-speak",
+      "question": "Can Blind Monkey hear or speak?",
+      "whatSourcesSay": "Official Demo text says Blind is 'also deaf and mute'. Several community guides describe Blind repeating instructions aloud, which implies at least one of those limits works differently in play.",
+      "action": "Do not assert either way. Point readers to the in-game voice permissions and keep both readings logged here."
+    },
+    {
+      "id": "external-voice",
+      "question": "Can the crew use external voice chat?",
+      "whatSourcesSay": "One guide says the tutorial tells players not to use external voice chat; another says some groups use external voice while repeating lines.",
+      "action": "The site does not give a cheating method. Keep the FAQ neutral and describe only the intended role channels."
+    },
+    {
+      "id": "numpad-set",
+      "question": "Is {1,2,6,9} a real Numpad / Math condition set?",
+      "whatSourcesSay": "{1,2,6,9} appears in the site plan but has limited public corroboration so far.",
+      "action": "Mark it community-single-source and keep it off any automatic final-answer path."
+    },
+    {
+      "id": "demo-availability",
+      "question": "Will the Demo stay available until launch?",
+      "whatSourcesSay": "The Demo was kept live past June 22, but availability may change before launch.",
+      "action": "Re-check before publishing the release page and update this log if the Demo closes."
+    }
+  ]
+}

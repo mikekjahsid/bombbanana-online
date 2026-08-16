@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BOMBANANA! Guides & Tools | Fixed 3-Player Co-op Defusal Site</title>
+    <meta name="description" content="BOMBANANA! guides, four Demo tools, and a verification source log for the fixed 3-player co-op bomb defusal game. Free demo live; full release Sep 2, 2026.">
+    <link rel="canonical" href="https://bombbanana.online/">
+    <meta name="theme-color" content="#121212">
+    
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: { extend: { colors: { banana: "#FFD400", charcoal: "#1A1A1A", night: "#121212", ember: "#FF5A3C" } } }
+      };
+    </script>
+    <style>
+      :root { --banana: #FFD400; --charcoal: #1A1A1A; --night: #121212; --ember: #FF5A3C; }
+      body { background: #0B0B0B; color: #F7F5EE; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+      .card-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+      .card-hover:hover { transform: translateY(-6px); box-shadow: 0 18px 42px -18px rgba(255,90,60,.5); border-color: rgba(255,212,0,.55); }
+      .btn-gradient { background-image: linear-gradient(135deg,#FFD400,#FFB300); color:#1A1A1A; transition: filter .2s ease, transform .2s ease; }
+      .btn-gradient:hover { filter: brightness(1.06) saturate(1.05); transform: translateY(-2px); }
+      .btn-secondary { transition: transform .2s ease, border-color .2s ease, color .2s ease; }
+      .btn-secondary:hover { transform: translateY(-2px); border-color: rgba(255,212,0,.6); color:#FFD400; }
+      .touch-target { min-height: 44px; min-width: 44px; }
+      .skip-link:focus { left: 16px; top: 16px; }
+      .badge { display:inline-flex; align-items:center; border-radius:9999px; padding:.25rem .75rem; font-size:.75rem; font-weight:900; letter-spacing:.05em; text-transform:uppercase; }
+      .badge-green { background:rgba(34,197,94,.15); color:#4ade80; }
+      .badge-yellow { background:rgba(255,212,0,.12); color:#FFD400; }
+      .badge-red { background:rgba(255,90,60,.15); color:#FF5A3C; }
+      .badge-blue { background:rgba(96,165,250,.15); color:#93c5fd; }
+    </style>
+        <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BOMBANANA! Guides &amp; Tools">
+    <meta property="og:title" content="BOMBANANA! Guides &amp; Tools">
+    <meta property="og:url" content="https://bombbanana.online/">
+    <meta property="og:description" content="Fixed 3-player co-op bomb defusal guides, four Demo tools, and a verification source log.">
+    <style>
+      @keyframes floaty { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-18px) rotate(3deg); } }
+      .float-emoji { animation: floaty 7s ease-in-out infinite; pointer-events: none; }
+      .float-emoji.slow { animation-duration: 11s; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "BOMBANANA! Guides & Tools",
+      "url": "https://bombbanana.online/",
+      "description": "Independent fan guides, four Demo tools, and a verification source log for the fixed 3-player co-op bomb defusal game BOMBANANA!.",
+      "inLanguage": ["en"],
+      "publisher": { "@type": "Organization", "name": "bombbanana.online", "email": "support@bombbanana.online" }
+    }
+    </script>
+</head>
+  <body class="min-h-screen antialiased">
+    <a href="#main" class="skip-link fixed left-[-999px] z-[100] rounded-xl bg-[#FFD400] px-4 py-2 font-bold text-[#1A1A1A]">Skip to main content</a>
+
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-[#121212]/95 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+        <a href="index.html" class="flex min-h-11 items-center gap-2 rounded-xl text-white" aria-label="BOMBANANA! Guides &amp; Tools home">
+          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFD400] text-2xl shadow-lg shadow-[#FFD400]/20" aria-hidden="true">🍌</span>
+          <span class="text-lg font-black tracking-tight">BOMBANANA<span class="text-[#FFD400]">!</span></span>
+        </a>
+        <nav aria-label="Main navigation" class="hidden items-center gap-1 md:flex">
+          <a href="index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white">Home</a>
+          <a href="tools/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Tools</a>
+          <a href="guides/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Guides</a>
+          <a href="guides/roles.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Roles</a>
+          <a href="verification.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Verification</a>
+          <a href="release.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Release</a>
+          <a href="about/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">About</a>
+          <a href="contact/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Contact</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <details class="relative md:hidden">
+            <summary class="touch-target flex cursor-pointer list-none items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white marker:content-none" aria-label="Open menu">
+              <span aria-hidden="true">☰</span>
+            </summary>
+            <div class="absolute right-0 top-12 w-56 rounded-2xl border border-white/10 bg-[#121212] p-2 shadow-2xl">
+              <a href="index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white">Home</a>
+              <a href="tools/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Tools</a>
+              <a href="guides/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Guides</a>
+              <a href="guides/roles.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Roles</a>
+              <a href="verification.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Verification</a>
+              <a href="release.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Release</a>
+              <a href="about/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">About</a>
+              <a href="contact/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Contact</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+
+
+      <section class="relative overflow-hidden bg-[linear-gradient(135deg,#1A1A1A_0%,#241A05_45%,#3A120B_100%)] py-16 md:py-24">
+        <span class="float-emoji absolute left-[6%] top-16 text-4xl md:text-6xl" aria-hidden="true">🍌</span>
+        <span class="float-emoji slow absolute right-[8%] top-24 text-4xl md:text-6xl" aria-hidden="true">💣</span>
+        <span class="float-emoji absolute bottom-12 left-[16%] hidden text-3xl md:block" aria-hidden="true">🐒</span>
+        <span class="float-emoji slow absolute bottom-16 right-[18%] hidden text-3xl md:block" aria-hidden="true">🔥</span>
+        <div class="relative mx-auto max-w-7xl px-4 text-center">
+          <p class="mx-auto mb-5 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#FFD400]/40 bg-[#FFD400]/10 px-4 py-2 text-sm font-bold text-[#FFD400]">Free demo live · Full release Sep 2, 2026</p>
+          <h1 class="mx-auto max-w-4xl text-4xl font-black leading-tight tracking-tight text-white md:text-6xl">BOMBANANA! Guides &amp; Tools</h1>
+          <p class="mx-auto mt-5 max-w-2xl text-xl font-black text-[#FFD400] md:text-2xl">One bomb. Three monkeys. Zero guessing.</p>
+          <p class="mx-auto mt-5 max-w-3xl text-base leading-7 text-white/80 md:text-lg">The Steam Demo is live with a fixed 3-player crew, 7 difficulty tiers, and 4 verified module types. Use the tools to organise callouts, run the pre-game kit, and track what the sources actually confirm.</p>
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a href="tools/wires.html" class="btn-gradient touch-target inline-flex items-center rounded-2xl px-6 py-3 font-black shadow-xl shadow-[#FFD400]/10">Open the Wire Callout Builder</a>
+            <a href="guides/checklist.html" class="touch-target inline-flex items-center rounded-2xl border border-white/15 bg-white/5 px-6 py-3 font-bold text-white hover:border-[#FFD400]/60 hover:text-[#FFD400]">Pre-game 5-minute kit</a>
+            <a href="release.html" class="touch-target inline-flex items-center rounded-2xl border border-white/15 bg-white/5 px-6 py-3 font-bold text-white hover:border-[#FFD400]/60 hover:text-[#FFD400]">Release date &amp; Demo vs Full</a>
+          </div>
+          <dl class="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-3 text-left md:grid-cols-4">
+            <div class="rounded-2xl border border-white/10 bg-black/25 p-4"><dt class="text-xs font-bold uppercase tracking-wider text-[#FFD400]">Fixed crew</dt><dd class="mt-1 text-2xl font-black text-white">3 players</dd></div>
+            <div class="rounded-2xl border border-white/10 bg-black/25 p-4"><dt class="text-xs font-bold uppercase tracking-wider text-[#FFD400]">Module types</dt><dd class="mt-1 text-2xl font-black text-white">4 types</dd></div>
+            <div class="rounded-2xl border border-white/10 bg-black/25 p-4"><dt class="text-xs font-bold uppercase tracking-wider text-[#FFD400]">Demo tiers</dt><dd class="mt-1 text-2xl font-black text-white">7 tiers</dd></div>
+            <div class="rounded-2xl border border-white/10 bg-black/25 p-4"><dt class="text-xs font-bold uppercase tracking-wider text-[#FFD400]">Full-release languages</dt><dd class="mt-1 text-2xl font-black text-white">15 languages</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 py-14" aria-labelledby="tools-title">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div><p class="text-sm font-bold uppercase tracking-wider text-[#FF5A3C]">Tools</p><h2 id="tools-title" class="mt-1 text-2xl font-black text-white md:text-3xl">Four helpers for the Demo's four modules.</h2></div>
+          <a href="tools/index.html" class="touch-target inline-flex items-center rounded-xl border border-white/10 px-4 py-2 font-bold text-[#FFD400] hover:border-[#FFD400]/50">View all</a>
+        </div>
+        <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <article class="card-hover rounded-3xl border border-white/10 bg-gradient-to-br from-[#1A1A1A] to-[#241A05] p-6 shadow-xl">
+            <div class="flex flex-wrap items-center gap-2"><span class="text-3xl" aria-hidden="true">🔌</span><span class="badge badge-yellow">community-multi-source</span></div>
+            <h3 class="mt-4 text-xl font-black text-white">Wire Callout Builder</h3>
+            <p class="mt-3 text-base leading-7 text-white/70">Count, left-to-right colours, LED colour, and the cut position once the manual gives a target.</p>
+            <a href="tools/wires.html" class="btn-gradient touch-target mt-5 inline-flex items-center rounded-xl px-5 py-3 font-black">Open</a>
+          </article>          <article class="card-hover rounded-3xl border border-white/10 bg-gradient-to-br from-[#1A1A1A] to-[#241A05] p-6 shadow-xl">
+            <div class="flex flex-wrap items-center gap-2"><span class="text-3xl" aria-hidden="true">🧮</span><span class="badge badge-yellow">community-multi-source</span></div>
+            <h3 class="mt-4 text-xl font-black text-white">Math Module Helper</h3>
+            <p class="mt-3 text-base leading-7 text-white/70">Raw result, new LED, automatic parity and condition cards, and a manual final digit recorder.</p>
+            <a href="tools/numpad-math.html" class="btn-gradient touch-target mt-5 inline-flex items-center rounded-xl px-5 py-3 font-black">Open</a>
+          </article>          <article class="card-hover rounded-3xl border border-white/10 bg-gradient-to-br from-[#1A1A1A] to-[#241A05] p-6 shadow-xl">
+            <div class="flex flex-wrap items-center gap-2"><span class="text-3xl" aria-hidden="true">🎚️</span><span class="badge badge-yellow">community-multi-source</span></div>
+            <h3 class="mt-4 text-xl font-black text-white">Switch Panel Assistant</h3>
+            <p class="mt-3 text-base leading-7 text-white/70">Light order and digit string worksheet with confirm-every-switch Enter gating.</p>
+            <a href="tools/switch-panel.html" class="btn-gradient touch-target mt-5 inline-flex items-center rounded-xl px-5 py-3 font-black">Open</a>
+          </article>          <article class="card-hover rounded-3xl border border-white/10 bg-gradient-to-br from-[#1A1A1A] to-[#241A05] p-6 shadow-xl">
+            <div class="flex flex-wrap items-center gap-2"><span class="text-3xl" aria-hidden="true">🎮</span><span class="badge badge-yellow">exact-table-pending</span></div>
+            <h3 class="mt-4 text-xl font-black text-white">D-pad Reference</h3>
+            <p class="mt-3 text-base leading-7 text-white/70">The five-step read order and a manual row finder. No unpublished direction table.</p>
+            <a href="tools/dpad.html" class="btn-gradient touch-target mt-5 inline-flex items-center rounded-xl px-5 py-3 font-black">Open</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 py-14" aria-labelledby="pregame-title">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div><p class="text-sm font-bold uppercase tracking-wider text-[#FF5A3C]">Pre-game 5 minutes</p><h2 id="pregame-title" class="mt-1 text-2xl font-black text-white md:text-3xl">Lock the signals before the fuse starts.</h2></div>
+          <a href="guides/checklist.html" class="touch-target inline-flex items-center rounded-xl border border-white/10 px-4 py-2 font-bold text-[#FFD400] hover:border-[#FFD400]/50">Start the kit</a>
+        </div>
+        <div class="mt-6 grid gap-5 md:grid-cols-3">
+          <a href="guides/gestures.html" class="card-hover rounded-3xl border border-white/10 bg-[#161616] p-6"><span class="text-4xl" aria-hidden="true">✋</span><h3 class="mt-4 text-xl font-black text-white">Gestures</h3><p class="mt-3 text-base leading-7 text-white/70">The printable signal sheet: wait, yes, wrong, full-stop, numbers, directions.</p><span class="touch-target mt-5 inline-flex items-center rounded-xl text-base font-black text-[#FFD400]">Print the sheet</span></a>
+          <a href="guides/checklist.html" class="card-hover rounded-3xl border border-white/10 bg-[#161616] p-6"><span class="text-4xl" aria-hidden="true">✅</span><h3 class="mt-4 text-xl font-black text-white">Checklist</h3><p class="mt-3 text-base leading-7 text-white/70">Twelve saved checks from the lobby to the debrief rule.</p><span class="touch-target mt-5 inline-flex items-center rounded-xl text-base font-black text-[#FFD400]">Open the checklist</span></a>
+          <a href="guides/common-mistakes.html" class="card-hover rounded-3xl border border-white/10 bg-[#161616] p-6"><span class="text-4xl" aria-hidden="true">💥</span><h3 class="mt-4 text-xl font-black text-white">Common Mistakes</h3><p class="mt-3 text-base leading-7 text-white/70">Top 5 plus 5 more run-enders with wrong vs right callouts.</p><span class="touch-target mt-5 inline-flex items-center rounded-xl text-base font-black text-[#FFD400]">Read the fixes</span></a>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 py-14" aria-labelledby="guides-title">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div><p class="text-sm font-bold uppercase tracking-wider text-[#FF5A3C]">Guides</p><h2 id="guides-title" class="mt-1 text-2xl font-black text-white md:text-3xl">Learn the loop, then drill each module.</h2></div>
+          <a href="guides/index.html" class="touch-target inline-flex items-center rounded-xl border border-white/10 px-4 py-2 font-bold text-[#FFD400] hover:border-[#FFD400]/50">View all</a>
+        </div>
+        <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <article class="card-hover rounded-3xl border border-white/10 bg-[#161616] p-6">
+            <span class="text-4xl" aria-hidden="true">🐒</span>
+            <h3 class="mt-4 text-xl font-black text-white">Getting Started</h3>
+            <p class="mt-3 text-base leading-7 text-white/70">Roles, the 7-step chain, and the 6-step first session.</p>
+            <a href="guides/getting-started.html" class="touch-target mt-5 inline-flex items-center rounded-xl text-base font-black text-[#FFD400] hover:text-[#FF5A3C]">Read guide</a>
+          </article>          <article class="card-hover rounded-3xl border border-white/10 bg-[#161616] p-6">
+            <span class="text-4xl" aria-hidden="true">📡</span>
+            <h3 class="mt-4 text-xl font-black text-white">Module Callouts</h3>
+            <p class="mt-3 text-base leading-7 text-white/70">Four module types with read orders and status badges.</p>
+            <a href="guides/module-callouts.html" class="touch-target mt-5 inline-flex items-center rounded-xl text-base font-black text-[#FFD400] hover:text-[#FF5A3C]">Read guide</a>
+          </article>          <article class="card-hover rounded-3xl border border-white/10 bg-[#161616] p-6">
+            <span class="text-4xl" aria-hidden="true">🐵</span>
+            <h3 class="mt-4 text-xl font-black text-white">Roles</h3>
+            <p class="mt-3 text-base leading-7 text-white/70">The ability matrix and three role deep dives.</p>
+            <a href="guides/roles.html" class="touch-target mt-5 inline-flex items-center rounded-xl text-base font-black text-[#FFD400] hover:text-[#FF5A3C]">Read guide</a>
+          </article>          <article class="card-hover rounded-3xl border border-white/10 bg-[#161616] p-6">
+            <span class="text-4xl" aria-hidden="true">🪜</span>
+            <h3 class="mt-4 text-xl font-black text-white">Demo Levels</h3>
+            <p class="mt-3 text-base leading-7 text-white/70">Community-observed levels 1-7 training map.</p>
+            <a href="guides/demo-levels.html" class="touch-target mt-5 inline-flex items-center rounded-xl text-base font-black text-[#FFD400] hover:text-[#FF5A3C]">Read guide</a>
+          </article>          <article class="card-hover rounded-3xl border border-white/10 bg-[#161616] p-6">
+            <span class="text-4xl" aria-hidden="true">🎯</span>
+            <h3 class="mt-4 text-xl font-black text-white">Free Mode Drills</h3>
+            <p class="mt-3 text-base leading-7 text-white/70">Four single-module drills and role rotation.</p>
+            <a href="guides/free-mode-drills.html" class="touch-target mt-5 inline-flex items-center rounded-xl text-base font-black text-[#FFD400] hover:text-[#FF5A3C]">Read guide</a>
+          </article>          <article class="card-hover rounded-3xl border border-white/10 bg-[#161616] p-6">
+            <span class="text-4xl" aria-hidden="true">🎚️</span>
+            <h3 class="mt-4 text-xl font-black text-white">Switch Panels</h3>
+            <p class="mt-3 text-base leading-7 text-white/70">Light order, rule group overview, and Enter.</p>
+            <a href="guides/switch-panels.html" class="touch-target mt-5 inline-flex items-center rounded-xl text-base font-black text-[#FFD400] hover:text-[#FF5A3C]">Read guide</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 py-14" aria-labelledby="trust-title">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div><p class="text-sm font-bold uppercase tracking-wider text-[#FF5A3C]">Trust &amp; verification</p><h2 id="trust-title" class="mt-1 text-2xl font-black text-white md:text-3xl">Know what is official, what is community, and what is still pending.</h2></div>
+          <a href="verification.html" class="touch-target inline-flex items-center rounded-xl border border-white/10 px-4 py-2 font-bold text-[#FFD400] hover:border-[#FFD400]/50">Open the source log</a>
+        </div>
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          <article class="card-hover rounded-3xl border border-white/10 bg-gradient-to-br from-[#1A1A1A] to-[#0F2412] p-6"><span class="text-3xl" aria-hidden="true">📋</span><h3 class="mt-4 text-xl font-black text-white">Verification &amp; Source Log</h3><p class="mt-3 text-base leading-7 text-white/70">Four status levels, every claim with its sources, and the tracked conflicts such as Blind's voice permissions.</p><a href="verification.html" class="btn-gradient touch-target mt-5 inline-flex items-center rounded-xl px-5 py-3 font-black">Open Verification</a></article>
+          <article class="card-hover rounded-3xl border border-white/10 bg-gradient-to-br from-[#1A1A1A] to-[#2A1400] p-6"><span class="text-3xl" aria-hidden="true">📅</span><h3 class="mt-4 text-xl font-black text-white">Release Date</h3><p class="mt-3 text-base leading-7 text-white/70">2 September 2026, Demo vs full game facts, and the official Steam wishlist link.</p><a href="release.html" class="btn-gradient touch-target mt-5 inline-flex items-center rounded-xl px-5 py-3 font-black">Open Release</a></article>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 pb-16">
+        <div class="rounded-3xl border border-[#FFD400]/25 bg-[#1A1A1A] p-6 text-center">
+          <h2 class="text-xl font-black text-white">Built for fans, not affiliated with the developer</h2>
+          <p class="mt-2 text-base leading-7 text-white/70">This is an independent fan site for the BOMBANANA! community.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 bg-[#121212]">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-4">
+        <div>
+          <p class="flex items-center gap-2 text-lg font-black text-white">
+            <span aria-hidden="true">🍌</span> BOMBANANA<span class="text-[#FFD400]">!</span>
+          </p>
+          <p class="mt-3 text-sm font-bold uppercase tracking-wider text-[#FFD400]">Independent fan site</p>
+          <p class="mt-3 text-sm leading-6 text-white/60">BOMBANANA! is an independent fan project. It is not affiliated with, endorsed by, or connected to the developer or publisher of the game.</p>
+          <p class="mt-4 text-sm leading-6 text-white/50"><a href="privacy-policy/index.html" class="hover:text-[#FFD400]">Privacy Policy</a></p>
+        </div>
+        <nav aria-label="Footer pages">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white/80">Pages</h2>
+          <ul class="mt-3 space-y-2">
+            <li><a href="index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Home</a></li>
+            <li><a href="tools/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Tools</a></li>
+            <li><a href="guides/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Guides</a></li>
+            <li><a href="guides/roles.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Roles</a></li>
+            <li><a href="verification.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Verification</a></li>
+            <li><a href="release.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Release</a></li>
+            <li><a href="about/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">About</a></li>
+            <li><a href="contact/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Contact</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer tools">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white/80">Tools</h2>
+          <ul class="mt-3 space-y-2">
+            <li><a href="tools/wires.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Wire Callout Builder</a></li>
+            <li><a href="tools/numpad-math.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Math Module Helper</a></li>
+            <li><a href="tools/switch-panel.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Switch Panel Assistant</a></li>
+            <li><a href="tools/dpad.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">D-pad Reference</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer guides">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white/80">Guides</h2>
+          <ul class="mt-3 space-y-2">
+            <li><a href="guides/getting-started.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Getting Started</a></li>
+            <li><a href="guides/gestures.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Gestures</a></li>
+            <li><a href="guides/checklist.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Checklist</a></li>
+            <li><a href="guides/common-mistakes.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Common Mistakes</a></li>
+            <li><a href="guides/roles.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Roles</a></li>
+            <li><a href="guides/demo-levels.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Demo Levels</a></li>
+            <li><a href="guides/free-mode-drills.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Free Mode Drills</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="border-t border-white/10 py-6">
+        <div class="mx-auto max-w-7xl px-4 text-center text-sm text-white/50">
+          <p>Content updated 2026-08-16</p>
+          <p class="mt-1">All game names, logos, and related marks belong to their respective owners.</p>
+        </div>
+      </div>
+    </footer>
+
+
+  </body>
+</html>

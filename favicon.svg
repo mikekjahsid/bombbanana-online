@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="BOMBANANA! bomb and banana favicon">
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#121212"/>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="none" stroke="#FFD400" stroke-opacity=".35" stroke-width="2"/>
+  <circle cx="31" cy="34" r="18" fill="#FFD400"/>
+  <path d="M22 27c3-4 8-6 13-5 6 1 10 6 10 12-1 5-5 9-11 9-8 0-14-6-13-14" fill="#FFB300"/>
+  <ellipse cx="25" cy="27" rx="5" ry="3" fill="#FFF6C8" opacity=".85"/>
+  <path d="M31 16c0-5 3-8 8-8" fill="none" stroke="#FF5A3C" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="39" cy="8" r="3.5" fill="#FF5A3C"/>
+  <path d="M43 4l3-1M45 9l3 1M44 5l3 3" stroke="#FFD400" stroke-width="2" stroke-linecap="round"/>
+  <path d="M23 42c4 3 9 4 14 2" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="27" cy="36" r="1.8" fill="#1A1A1A"/>
+  <circle cx="35" cy="36" r="1.8" fill="#1A1A1A"/>
+</svg>

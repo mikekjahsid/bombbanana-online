@@ -1,0 +1,150 @@
+{
+  "updated": "2026-08-16",
+  "appliesTo": "Steam Demo (June 2026)",
+  "moduleTypes": [
+    {
+      "id": "wires",
+      "name": "Wires / Cable",
+      "readOrder": [
+        "Wire count",
+        "Wire colours left to right",
+        "LED colour"
+      ],
+      "roles": {
+        "deaf": "Reads wire count, colours left to right, and LED colour aloud.",
+        "mute": "Finds the matching manual row, gets the target colour, and signs that colour's position in the reported order.",
+        "blind": "Locates the wires by touch, repeats the final target, and cuts only after confirmation."
+      },
+      "ruleSummary": "Wire count plus colour order and LED colour select a manual row. The manual gives a target colour; Mute signs the position of that colour in the order Deaf reported.",
+      "status": "community-multi-source",
+      "exactTable": "exact-table-pending",
+      "sources": [
+        {
+          "label": "doyo",
+          "url": "https://www.doyo.cn/article/548159",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        }
+      ]
+    },
+    {
+      "id": "dpad",
+      "name": "D-pad / Direction",
+      "readOrder": [
+        "Active LED colour",
+        "Centre value (number, or braille read by Blind)",
+        "Manual row",
+        "Direction from manual"
+      ],
+      "roles": {
+        "deaf": "Reads the active LED colour aloud.",
+        "mute": "Matches braille value plus LED colour to a manual row and signs the direction.",
+        "blind": "Feels and reports the braille number, then presses the direction once."
+      },
+      "ruleSummary": "Active LED colour plus the braille number Blind reads by feel selects a direction from the manual. Direction is interpreted from Blind Monkey's left and right.",
+      "status": "community-multi-source",
+      "exactTable": "exact-table-pending",
+      "sources": [
+        {
+          "label": "doyo",
+          "url": "https://www.doyo.cn/article/548159",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "allthings",
+          "url": "https://allthings.how/bombanana-beginner-guide-roles-callouts-and-first-bomb-setup/",
+          "checked": "2026-08-16"
+        }
+      ]
+    },
+    {
+      "id": "numpad",
+      "name": "Numpad / Math",
+      "readOrder": [
+        "Expression solved aloud",
+        "Raw result entered if required",
+        "New LED colour",
+        "Odd/even and comparison or set conditions",
+        "Manual final digit"
+      ],
+      "roles": {
+        "deaf": "Reads the expression, solves it, reports result, LED colour, and condition facts.",
+        "mute": "Uses parity, LED colour, and comparison or set conditions to find the manual final digit.",
+        "blind": "Finds the final digit wherever it appears on the jumbled keypad and presses the digit, not the position."
+      },
+      "ruleSummary": "The equation result may be entered first. Parity, LED colour, and comparison or set conditions then select a final digit from the manual. The keypad is jumbled.",
+      "status": "community-multi-source",
+      "exactTable": "exact-table-pending",
+      "sources": [
+        {
+          "label": "doyo",
+          "url": "https://www.doyo.cn/article/548159",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        }
+      ]
+    },
+    {
+      "id": "switch",
+      "name": "Switch Panel",
+      "readOrder": [
+        "Light-colour order",
+        "Full digit string",
+        "Manual rule group",
+        "Each digit judged one by one",
+        "All switches confirmed",
+        "Enter"
+      ],
+      "roles": {
+        "deaf": "Reads the light-colour order and the full digit string aloud.",
+        "mute": "Matches the colour order to a rule group and signs each up/down decision.",
+        "blind": "Flips each switch one at a time and confirms every state before Enter."
+      },
+      "ruleSummary": "A light-colour order selects a manual rule group. Each digit is judged one by one and the matching switch is set up or down. Enter locks every state at once.",
+      "status": "community-multi-source",
+      "exactTable": "exact-table-pending",
+      "sources": [
+        {
+          "label": "doyo",
+          "url": "https://www.doyo.cn/article/548159",
+          "checked": "2026-08-16"
+        },
+        {
+          "label": "whisperofthehouse",
+          "url": "https://www.whisperofthehouse.com/bombanana",
+          "checked": "2026-08-16"
+        }
+      ]
+    }
+  ],
+  "globalRules": [
+    {
+      "id": "callout-order",
+      "text": "Module name → position → required details → manual answer → repeat back → confirm → single input.",
+      "status": "community-multi-source"
+    },
+    {
+      "id": "state-change",
+      "text": "A wrong input can change LEDs, numbers, or stage. Re-read the whole module after any error.",
+      "status": "community-multi-source"
+    },
+    {
+      "id": "one-module",
+      "text": "Solve one module at a time and confirm it is cleared before starting the next.",
+      "status": "community-multi-source"
+    },
+    {
+      "id": "pre-game-signals",
+      "text": "Agree wait / yes / wrong / full-stop, Blind's left-right perspective, and a go-back gesture before the timer starts.",
+      "status": "community-multi-source"
+    }
+  ]
+}

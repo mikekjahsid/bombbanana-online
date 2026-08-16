@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BOMBANANA Pre-Game Checklist: 12 Checks Before the Timer</title>
+    <meta name="description" content="Interactive BOMBANANA pre-game checklist with 12 saved checks: roles, gestures, left-right perspective, go-back signal, repeat-back rule, and debrief.">
+    <link rel="canonical" href="https://bombbanana.online/guides/checklist.html">
+    <meta name="theme-color" content="#121212">
+    
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: { extend: { colors: { banana: "#FFD400", charcoal: "#1A1A1A", night: "#121212", ember: "#FF5A3C" } } }
+      };
+    </script>
+    <style>
+      :root { --banana: #FFD400; --charcoal: #1A1A1A; --night: #121212; --ember: #FF5A3C; }
+      body { background: #0B0B0B; color: #F7F5EE; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+      .card-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+      .card-hover:hover { transform: translateY(-6px); box-shadow: 0 18px 42px -18px rgba(255,90,60,.5); border-color: rgba(255,212,0,.55); }
+      .btn-gradient { background-image: linear-gradient(135deg,#FFD400,#FFB300); color:#1A1A1A; transition: filter .2s ease, transform .2s ease; }
+      .btn-gradient:hover { filter: brightness(1.06) saturate(1.05); transform: translateY(-2px); }
+      .btn-secondary { transition: transform .2s ease, border-color .2s ease, color .2s ease; }
+      .btn-secondary:hover { transform: translateY(-2px); border-color: rgba(255,212,0,.6); color:#FFD400; }
+      .touch-target { min-height: 44px; min-width: 44px; }
+      .skip-link:focus { left: 16px; top: 16px; }
+      .badge { display:inline-flex; align-items:center; border-radius:9999px; padding:.25rem .75rem; font-size:.75rem; font-weight:900; letter-spacing:.05em; text-transform:uppercase; }
+      .badge-green { background:rgba(34,197,94,.15); color:#4ade80; }
+      .badge-yellow { background:rgba(255,212,0,.12); color:#FFD400; }
+      .badge-red { background:rgba(255,90,60,.15); color:#FF5A3C; }
+      .badge-blue { background:rgba(96,165,250,.15); color:#93c5fd; }
+    </style>
+        <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "BOMBANANA pre-game checklist",
+      "description": "Twelve checks to finish before the BOMBANANA! timer starts, from a private 3-player lobby to a debrief rule.",
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "Three players ready in a private lobby.", "text": "Why: the game starts only with exactly three players." },
+        { "@type": "HowToStep", "position": 2, "name": "Everyone launched the Demo once solo; mic and audio confirmed.", "text": "Why: setup failures waste the first bomb." },
+        { "@type": "HowToStep", "position": 3, "name": "Roles assigned before the timer starts.", "text": "Why: there is no mid-bomb role debate." },
+        { "@type": "HowToStep", "position": 4, "name": "Mute bound the interact/emote key to something comfortable.", "text": "Why: gestures must be fast and visible." },
+        { "@type": "HowToStep", "position": 5, "name": "Agreed wait, yes, wrong, and a full-stop phrase.", "text": "Why: these three signals resolve most confusion." },
+        { "@type": "HowToStep", "position": 6, "name": "Wire colours are always read left to right.", "text": "Why: mixed order sends Mute to the wrong manual row." },
+        { "@type": "HowToStep", "position": 7, "name": "Left and right always mean Blind Monkey's left and right.", "text": "Why: D-pad and wire instructions fail from mixed perspectives." },
+        { "@type": "HowToStep", "position": 8, "name": "A go-back gesture is defined.", "text": "Why: Switch Panel corrections need it before Enter." },
+        { "@type": "HowToStep", "position": 9, "name": "Nobody inputs until the instruction is repeated back and confirmed.", "text": "Why: inputs during manual lookup cause strikes." },
+        { "@type": "HowToStep", "position": 10, "name": "One module at a time.", "text": "Why: two overlapping callouts scramble the manual." },
+        { "@type": "HowToStep", "position": 11, "name": "Blind narrates after every input: cut, pressed, or flipped.", "text": "Why: the team knows the input registered." },
+        { "@type": "HowToStep", "position": 12, "name": "Debrief rule: name one fix per explosion, then rotate roles next session.", "text": "Why: one rule per run is how teams improve." }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Will my checklist progress be saved?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. This browser saves the twelve checkboxes under bb-checklist-v1 in localStorage." } },
+        { "@type": "Question", "name": "How do I reset the checklist?", "acceptedAnswer": { "@type": "Answer", "text": "Press the Reset button. It clears every checkbox and the saved progress." } },
+        { "@type": "Question", "name": "Can the checklist replace the in-game manual?", "acceptedAnswer": { "@type": "Answer", "text": "No. The checklist only prepares the crew; every module decision still comes from the in-game manual." } }
+      ]
+    }
+    </script>
+</head>
+  <body class="min-h-screen antialiased">
+    <a href="#main" class="skip-link fixed left-[-999px] z-[100] rounded-xl bg-[#FFD400] px-4 py-2 font-bold text-[#1A1A1A]">Skip to main content</a>
+
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-[#121212]/95 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+        <a href="../index.html" class="flex min-h-11 items-center gap-2 rounded-xl text-white" aria-label="BOMBANANA! Guides &amp; Tools home">
+          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFD400] text-2xl shadow-lg shadow-[#FFD400]/20" aria-hidden="true">🍌</span>
+          <span class="text-lg font-black tracking-tight">BOMBANANA<span class="text-[#FFD400]">!</span></span>
+        </a>
+        <nav aria-label="Main navigation" class="hidden items-center gap-1 md:flex">
+          <a href="../index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Home</a>
+          <a href="../tools/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Tools</a>
+          <a href="../guides/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white">Guides</a>
+          <a href="../guides/roles.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Roles</a>
+          <a href="../verification.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Verification</a>
+          <a href="../release.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Release</a>
+          <a href="../about/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">About</a>
+          <a href="../contact/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Contact</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <details class="relative md:hidden">
+            <summary class="touch-target flex cursor-pointer list-none items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white marker:content-none" aria-label="Open menu">
+              <span aria-hidden="true">☰</span>
+            </summary>
+            <div class="absolute right-0 top-12 w-56 rounded-2xl border border-white/10 bg-[#121212] p-2 shadow-2xl">
+              <a href="../index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Home</a>
+              <a href="../tools/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Tools</a>
+              <a href="../guides/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white">Guides</a>
+              <a href="../guides/roles.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Roles</a>
+              <a href="../verification.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Verification</a>
+              <a href="../release.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Release</a>
+              <a href="../about/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">About</a>
+              <a href="../contact/index.html" class="touch-target flex items-center rounded-xl px-3 py-2 font-semibold text-white/80 hover:bg-white/5 hover:text-[#FFD400]">Contact</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="mx-auto max-w-7xl px-4 pt-6">
+        <nav aria-label="Breadcrumb" class="text-sm text-white/60">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a href="../index.html" class="touch-target inline-flex items-center rounded-lg hover:text-[#FFD400]">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="index.html" class="touch-target inline-flex items-center rounded-lg hover:text-[#FFD400]">Guides</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="font-semibold text-white/90">Checklist</li>
+          </ol>
+        </nav>
+      </div>
+
+      <section class="mx-auto max-w-7xl px-4 py-10">
+        <p class="text-sm font-bold uppercase tracking-wider text-[#FF5A3C]">Updated 2026-08-16</p>
+        <h1 class="mt-2 text-4xl font-black tracking-tight text-white md:text-5xl">BOMBANANA Pre-Game Checklist</h1>
+        <p class="mt-4 max-w-3xl text-base leading-7 text-white/70 md:text-lg">Twelve checks before the timer. Tick them in the lobby, watch the progress counter, and reset the list for the next session.</p>
+        <p class="mt-3 text-base font-black text-[#FFD400]"><span id="checklist-count">0</span> / 12 complete</p>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 pb-14" aria-labelledby="checks-title">
+        <h2 id="checks-title" class="text-2xl font-black text-white md:text-3xl">The 12 checks</h2>
+          <ol id="checklist-list" class="mt-6 space-y-3">
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <label class="flex cursor-pointer items-start gap-4">
+              <input type="checkbox" class="check-item mt-1 h-6 w-6 shrink-0 accent-[#FFD400]" data-index="0">
+              <span>
+                <span class="block text-base font-black text-white">Three players ready in a private lobby.</span>
+                <span class="mt-1 block text-base leading-7 text-white/65">Why: the game starts only with exactly three players.</span>
+              </span>
+            </label>
+          </li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <label class="flex cursor-pointer items-start gap-4">
+              <input type="checkbox" class="check-item mt-1 h-6 w-6 shrink-0 accent-[#FFD400]" data-index="1">
+              <span>
+                <span class="block text-base font-black text-white">Everyone launched the Demo once solo; mic and audio confirmed.</span>
+                <span class="mt-1 block text-base leading-7 text-white/65">Why: setup failures waste the first bomb.</span>
+              </span>
+            </label>
+          </li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <label class="flex cursor-pointer items-start gap-4">
+              <input type="checkbox" class="check-item mt-1 h-6 w-6 shrink-0 accent-[#FFD400]" data-index="2">
+              <span>
+                <span class="block text-base font-black text-white">Roles assigned before the timer starts.</span>
+                <span class="mt-1 block text-base leading-7 text-white/65">Why: there is no mid-bomb role debate.</span>
+              </span>
+            </label>
+          </li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <label class="flex cursor-pointer items-start gap-4">
+              <input type="checkbox" class="check-item mt-1 h-6 w-6 shrink-0 accent-[#FFD400]" data-index="3">
+              <span>
+                <span class="block text-base font-black text-white">Mute bound the interact/emote key to something comfortable.</span>
+                <span class="mt-1 block text-base leading-7 text-white/65">Why: gestures must be fast and visible.</span>
+              </span>
+            </label>
+          </li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <label class="flex cursor-pointer items-start gap-4">
+              <input type="checkbox" class="check-item mt-1 h-6 w-6 shrink-0 accent-[#FFD400]" data-index="4">
+              <span>
+                <span class="block text-base font-black text-white">Agreed wait, yes, wrong, and a full-stop phrase.</span>
+                <span class="mt-1 block text-base leading-7 text-white/65">Why: these three signals resolve most confusion.</span>
+              </span>
+            </label>
+          </li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <label class="flex cursor-pointer items-start gap-4">
+              <input type="checkbox" class="check-item mt-1 h-6 w-6 shrink-0 accent-[#FFD400]" data-index="5">
+              <span>
+                <span class="block text-base font-black text-white">Wire colours are always read left to right.</span>
+                <span class="mt-1 block text-base leading-7 text-white/65">Why: mixed order sends Mute to the wrong manual row.</span>
+              </span>
+            </label>
+          </li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <label class="flex cursor-pointer items-start gap-4">
+              <input type="checkbox" class="check-item mt-1 h-6 w-6 shrink-0 accent-[#FFD400]" data-index="6">
+              <span>
+                <span class="block text-base font-black text-white">Left and right always mean Blind Monkey's left and right.</span>
+                <span class="mt-1 block text-base leading-7 text-white/65">Why: D-pad and wire instructions fail from mixed perspectives.</span>
+              </span>
+            </label>
+          </li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <label class="flex cursor-pointer items-start gap-4">
+              <input type="checkbox" class="check-item mt-1 h-6 w-6 shrink-0 accent-[#FFD400]" data-index="7">
+              <span>
+                <span class="block text-base font-black text-white">A go-back gesture is defined.</span>
+                <span class="mt-1 block text-base leading-7 text-white/65">Why: Switch Panel corrections need it before Enter.</span>
+              </span>
+            </label>
+          </li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <label class="flex cursor-pointer items-start gap-4">
+              <input type="checkbox" class="check-item mt-1 h-6 w-6 shrink-0 accent-[#FFD400]" data-index="8">
+              <span>
+                <span class="block text-base font-black text-white">Nobody inputs until the instruction is repeated back and confirmed.</span>
+                <span class="mt-1 block text-base leading-7 text-white/65">Why: inputs during manual lookup cause strikes.</span>
+              </span>
+            </label>
+          </li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <label class="flex cursor-pointer items-start gap-4">
+              <input type="checkbox" class="check-item mt-1 h-6 w-6 shrink-0 accent-[#FFD400]" data-index="9">
+              <span>
+                <span class="block text-base font-black text-white">One module at a time.</span>
+                <span class="mt-1 block text-base leading-7 text-white/65">Why: two overlapping callouts scramble the manual.</span>
+              </span>
+            </label>
+          </li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <label class="flex cursor-pointer items-start gap-4">
+              <input type="checkbox" class="check-item mt-1 h-6 w-6 shrink-0 accent-[#FFD400]" data-index="10">
+              <span>
+                <span class="block text-base font-black text-white">Blind narrates after every input: cut, pressed, or flipped.</span>
+                <span class="mt-1 block text-base leading-7 text-white/65">Why: the team knows the input registered.</span>
+              </span>
+            </label>
+          </li>
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <label class="flex cursor-pointer items-start gap-4">
+              <input type="checkbox" class="check-item mt-1 h-6 w-6 shrink-0 accent-[#FFD400]" data-index="11">
+              <span>
+                <span class="block text-base font-black text-white">Debrief rule: name one fix per explosion, then rotate roles next session.</span>
+                <span class="mt-1 block text-base leading-7 text-white/65">Why: one rule per run is how teams improve.</span>
+              </span>
+            </label>
+          </li>
+          </ol>
+        <button type="button" id="checklist-reset" class="btn-secondary touch-target mt-6 inline-flex items-center rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-black text-white">Reset</button>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 pb-14" aria-labelledby="related-title">
+        <h2 id="related-title" class="text-2xl font-black text-white">Related links</h2>
+        <div class="mt-5 grid gap-4 md:grid-cols-3">
+          <a href="gestures.html" class="card-hover rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">✋</span><span class="mt-2 block font-black text-white">Gestures</span><span class="mt-1 block text-sm text-white/60">The printable signal sheet.</span></a>
+          <a href="getting-started.html" class="card-hover rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">🐒</span><span class="mt-2 block font-black text-white">Getting Started</span><span class="mt-1 block text-sm text-white/60">The full first-session walkthrough.</span></a>
+          <a href="common-mistakes.html" class="card-hover rounded-2xl border border-white/10 bg-white/5 p-5"><span class="text-2xl" aria-hidden="true">💥</span><span class="mt-2 block font-black text-white">Common Mistakes</span><span class="mt-1 block text-sm text-white/60">What these checks prevent.</span></a>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 pb-16" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="text-2xl font-black text-white md:text-3xl">FAQ</h2>
+        <div class="mt-5 space-y-3">
+          <details class="rounded-2xl border border-white/10 bg-white/5 p-4">
+            <summary class="touch-target flex cursor-pointer list-none items-center justify-between gap-3 text-base font-black text-white marker:content-none"><span>Why do the checks exist?</span><span aria-hidden="true">＋</span></summary>
+            <p class="mt-3 text-base leading-7 text-white/70">Each check stops a known run-ending mistake: mixed left-right perspectives, missing go-back, or inputs before confirmation.</p>
+          </details>
+          <details class="rounded-2xl border border-white/10 bg-white/5 p-4">
+            <summary class="touch-target flex cursor-pointer list-none items-center justify-between gap-3 text-base font-black text-white marker:content-none"><span>Do all 12 have to be complete?</span><span aria-hidden="true">＋</span></summary>
+            <p class="mt-3 text-base leading-7 text-white/70">For a serious run, yes. For a quick practice bomb, at least checks 1-9 should be complete.</p>
+          </details>
+        </div>
+      </section>
+
+    <script>
+      (function () {
+        "use strict";
+        var KEY = "bb-checklist-v1";
+        var list = document.getElementById("checklist-list");
+        var countEl = document.getElementById("checklist-count");
+        var resetBtn = document.getElementById("checklist-reset");
+        var boxes = list.querySelectorAll(".check-item");
+        var saved = {};
+        try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+
+        boxes.forEach(function (box) {
+          box.checked = !!saved[box.dataset.index];
+          box.addEventListener("change", save);
+        });
+
+        function save() {
+          var state = {};
+          boxes.forEach(function (box) { state[box.dataset.index] = box.checked; });
+          try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { }
+          update();
+        }
+        function update() {
+          var done = list.querySelectorAll(".check-item:checked").length;
+          countEl.textContent = String(done);
+        }
+        resetBtn.addEventListener("click", function () {
+          saved = {};
+          try { localStorage.removeItem(KEY); } catch (e) { }
+          boxes.forEach(function (box) { box.checked = false; });
+          update();
+        });
+        update();
+      })();
+    </script>
+    </main>
+
+    <footer class="border-t border-white/10 bg-[#121212]">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-4">
+        <div>
+          <p class="flex items-center gap-2 text-lg font-black text-white">
+            <span aria-hidden="true">🍌</span> BOMBANANA<span class="text-[#FFD400]">!</span>
+          </p>
+          <p class="mt-3 text-sm font-bold uppercase tracking-wider text-[#FFD400]">Independent fan site</p>
+          <p class="mt-3 text-sm leading-6 text-white/60">BOMBANANA! is an independent fan project. It is not affiliated with, endorsed by, or connected to the developer or publisher of the game.</p>
+          <p class="mt-4 text-sm leading-6 text-white/50"><a href="../privacy-policy/index.html" class="hover:text-[#FFD400]">Privacy Policy</a></p>
+        </div>
+        <nav aria-label="Footer pages">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white/80">Pages</h2>
+          <ul class="mt-3 space-y-2">
+            <li><a href="../index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Home</a></li>
+            <li><a href="../tools/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Tools</a></li>
+            <li><a href="../guides/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Guides</a></li>
+            <li><a href="../guides/roles.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Roles</a></li>
+            <li><a href="../verification.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Verification</a></li>
+            <li><a href="../release.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Release</a></li>
+            <li><a href="../about/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">About</a></li>
+            <li><a href="../contact/index.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Contact</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer tools">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white/80">Tools</h2>
+          <ul class="mt-3 space-y-2">
+            <li><a href="../tools/wires.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Wire Callout Builder</a></li>
+            <li><a href="../tools/numpad-math.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Math Module Helper</a></li>
+            <li><a href="../tools/switch-panel.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Switch Panel Assistant</a></li>
+            <li><a href="../tools/dpad.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">D-pad Reference</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer guides">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white/80">Guides</h2>
+          <ul class="mt-3 space-y-2">
+            <li><a href="../guides/getting-started.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Getting Started</a></li>
+            <li><a href="../guides/gestures.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Gestures</a></li>
+            <li><a href="../guides/checklist.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Checklist</a></li>
+            <li><a href="../guides/common-mistakes.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Common Mistakes</a></li>
+            <li><a href="../guides/roles.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Roles</a></li>
+            <li><a href="../guides/demo-levels.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Demo Levels</a></li>
+            <li><a href="../guides/free-mode-drills.html" class="touch-target inline-flex items-center rounded-lg text-base text-white/70 hover:text-[#FFD400]">Free Mode Drills</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="border-t border-white/10 py-6">
+        <div class="mx-auto max-w-7xl px-4 text-center text-sm text-white/50">
+          <p>Content updated 2026-08-16</p>
+          <p class="mt-1">All game names, logos, and related marks belong to their respective owners.</p>
+        </div>
+      </div>
+    </footer>
+
+
+  </body>
+</html>
